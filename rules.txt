@@ -82,7 +82,6 @@ env("DLLTOOL:=$(CROSS_COMPILE)dlltool");
 
 env("CFLAGS+=-Wall -g -O2 -fno-strict-aliasing -Wno-format-truncation -fms-extensions -pipe -ffast-math -I$(TOPDIR)/include -I$(TOPDIR)/common");
 if($('CC').includes('clang')){
-	env('CFLAGS+=-Wno-invalid-source-encoding');
 	env('CFLAGS+=-Wno-microsoft-anon-tag');
 
 }else if(BUILD=='w32' || BUILD=='w64'){

@@ -4,10 +4,10 @@
 
 #define START_YEAR 1901
 #define END_YEAR 2100
-//Êý×éLunarMonthDay´æÈëÅ©Àú2000Äêµ½2100ÄêÃ¿ÄêÖÐµÄÔÂÌìÊýÐÅÏ¢£¬
-//ÒõÀúÃ¿ÔÂÖ»ÄÜÊÇ29»ò30Ìì£¬Ò»ÄêÓÃ12£¨»ò13£©¸ö¶þ½øÖÆÎ»±íÊ¾£¬¶ÔÓ¦Î»Îª1±í30Ìì£¬·ñÔòÎª29Ìì
+//æ•°ç»„LunarMonthDayå­˜å…¥å†œåŽ†2000å¹´åˆ°2100å¹´æ¯å¹´ä¸­çš„æœˆå¤©æ•°ä¿¡æ¯ï¼Œ
+//é˜´åŽ†æ¯æœˆåªèƒ½æ˜¯29æˆ–30å¤©ï¼Œä¸€å¹´ç”¨12ï¼ˆæˆ–13ï¼‰ä¸ªäºŒè¿›åˆ¶ä½è¡¨ç¤ºï¼Œå¯¹åº”ä½ä¸º1è¡¨30å¤©ï¼Œå¦åˆ™ä¸º29å¤©
 static const unsigned short LunarMonthDay[] = {
-	// ²âÊÔÊý¾Ý£º1901.1.1 -- 2100.12.31  
+	// æµ‹è¯•æ•°æ®ï¼š1901.1.1 -- 2100.12.31  
     0X4ae0, 0Xa570, 0X5268, 0Xd260, 0Xd950, 0X6aa8, 0X56a0, 0X9ad0, 0X4ae8, 0X4ae0,   // 1910  
     0Xa4d8, 0Xa4d0, 0Xd250, 0Xd548, 0Xb550, 0X56a0, 0X96d0, 0X95b0, 0X49b8, 0X49b0,   // 1920  
     0Xa4b0, 0Xb258, 0X6a50, 0X6d40, 0Xada8, 0X2b60, 0X9570, 0X4978, 0X4970, 0X64b0,   // 1930  
@@ -30,7 +30,7 @@ static const unsigned short LunarMonthDay[] = {
     0Xd520, 0Xdaa0, 0X6b50, 0X56d0, 0X4ae0, 0Xa4e8, 0Xa4d0, 0Xd150, 0Xd928, 0Xd520,   // 2100
 };
 
-//Êý×éLunarMonth´æ·ÅÅ©Àú2001Äêµ½2050ÄêÈòÔÂµÄÔÂ·Ý£¬ÈçÃ»ÓÐÔòÎª0£¬Ã¿×Ö½Ú´æÁ½Äê
+//æ•°ç»„LunarMonthå­˜æ”¾å†œåŽ†2001å¹´åˆ°2050å¹´é—°æœˆçš„æœˆä»½ï¼Œå¦‚æ²¡æœ‰åˆ™ä¸º0ï¼Œæ¯å­—èŠ‚å­˜ä¸¤å¹´
 static const unsigned char LunarMonth[]={
 	0X00, 0X50, 0X04, 0X00, 0X20,   // 1910  
     0X60, 0X05, 0X00, 0X20, 0X70,   // 1920  
@@ -54,7 +54,7 @@ static const unsigned char LunarMonth[]={
     0X00, 0X60, 0X04, 0X00, 0X20    // 2100 
 };
 
-/* ·µ»ØÖ¸¶¨ÄêµÄÈòÔÂ */
+/* è¿”å›žæŒ‡å®šå¹´çš„é—°æœˆ */
 static int GetLeapMonth(int LunarYear)
 {
 	int flag;
@@ -67,7 +67,7 @@ static int GetLeapMonth(int LunarYear)
 		return flag & 0x0F;
 }
 
-/* »ñµÃÖ¸¶¨ÔÂµÄÌìÊý£¬¸ßÁ½¸ö×Ö½Ú±íÊ¾ÈòÔÂµÄÌìÊý */
+/* èŽ·å¾—æŒ‡å®šæœˆçš„å¤©æ•°ï¼Œé«˜ä¸¤ä¸ªå­—èŠ‚è¡¨ç¤ºé—°æœˆçš„å¤©æ•° */
 static unsigned int LunarMonthDays(int LunarYear,int LunarMonth)
 {
 	int Height,Low;
@@ -97,7 +97,7 @@ static unsigned int LunarMonthDays(int LunarYear,int LunarMonth)
 
 }
 
-//·µ»ØÒõÀúiLunarYearÄêµÄ×ÜÌìÊý
+//è¿”å›žé˜´åŽ†iLunarYearå¹´çš„æ€»å¤©æ•°
 static int LunarYearDays(int LunarYear)
 {
 	int Days,i;
@@ -117,9 +117,9 @@ static int LunarYearDays(int LunarYear)
 	return Days;
 }
 
-//¼ÆËã´Ó1901Äê1ÔÂ1ÈÕ¹ýiSpanDaysÌìºóµÄÒõÀúÈÕÆÚ
-//ÑôÀú1901Äê2ÔÂ19ÈÕÎªÒõÀú1901ÄêÕýÔÂ³õÒ»
-//ÑôÀú2001Äê1ÔÂ1ÈÕµ½2ÔÂ19ÈÕ¹²ÓÐ49Ìì
+//è®¡ç®—ä»Ž1901å¹´1æœˆ1æ—¥è¿‡iSpanDayså¤©åŽçš„é˜´åŽ†æ—¥æœŸ
+//é˜³åŽ†1901å¹´2æœˆ19æ—¥ä¸ºé˜´åŽ†1901å¹´æ­£æœˆåˆä¸€
+//é˜³åŽ†2001å¹´1æœˆ1æ—¥åˆ°2æœˆ19æ—¥å…±æœ‰49å¤©
 static void LunarDay(int *year,int *month,int *day,int iSpanDays)
 {
 	unsigned int tmp;
@@ -152,14 +152,25 @@ static void LunarDay(int *year,int *month,int *day,int iSpanDays)
 }
 
 static const char *nl_mon[]={
-	"ÕýÔÂ","¶þÔÂ","ÈýÔÂ","ËÄÔÂ",
-	"ÎåÔÂ","ÁùÔÂ","ÆßÔÂ","°ËÔÂ",
-	"¾ÅÔÂ","Ê®ÔÂ","Ê®Ò»ÔÂ","Ê®¶þÔÂ"};
+	"\xd5\xfd"/*æ­£*/,"\xb6\xfe"/*äºŒ*/,"c8fd"/*ä¸‰*/,"cbc4"/*å››*/,
+	"\xce\xe5"/*äº”*/,"c1f9"/*å…­*/,"c6df"/*ä¸ƒ*/,"b0cb"/*å…«*/,
+	"\xbe\xc5"/*ä¹*/,"\xca\xae"/*å*/,"\xca\xae\xd2\xbb"/*åä¸€*/,"\xca\xae\xb6\xfe"/*åäºŒ*/};
 static const char *nl_day[]={
-	"³õÒ»","³õ¶þ","³õÈý","³õËÄ","³õÎå","³õÁù","³õÆß","³õ°Ë","³õ¾Å","³õÊ®",
-	"Ê®Ò»","Ê®¶þ","Ê®Èý","Ê®ËÄ","Ê®Îå","Ê®Áù","Ê®Æß","Ê®°Ë","Ê®¾Å",
-	"¶þÊ®","Ø¥Ò»","Ø¥¶þ","Ø¥Èý","Ø¥ËÄ","Ø¥Îå","Ø¥Áù","Ø¥Æß","Ø¥°Ë","Ø¥¾Å",
-	"ÈýÊ®"
+	"\xb3\xf5\xd2\xbb"/*åˆä¸€*/,"\xb3\xf5\xb6\xfe"/*åˆäºŒ*/,
+	"\xb3\xf5\xc8\xfd"/*åˆä¸‰*/,"\xb3\xf5\xcb\xc4"/*åˆå››*/,
+	"\xb3\xf5\xce\xe5"/*åˆäº”*/,"\xb3\xf5\xc1\xf9"/*åˆå…­*/,
+	"\xb3\xf5\xc6\xdf"/*åˆä¸ƒ*/,"\xb3\xf5\xb0\xcb"/*åˆå…«*/,
+	"\xb3\xf5\xbe\xc5"/*åˆä¹*/,"\xb3\xf5\xca\xae"/*åˆå*/,
+	"\xca\xae\xd2\xbb"/*åä¸€*/,"\xca\xae\xb6\xfe"/*åäºŒ*/,
+	"\xca\xae\xc8\xfd"/*åä¸‰*/,"\xca\xae\xcb\xc4"/*åå››*/,
+	"\xca\xae\xce\xe5"/*åäº”*/,"\xca\xae\xc1\xf9"/*åå…­*/,
+	"\xca\xae\xc6\xdf"/*åä¸ƒ*/,"\xca\xae\xb0\xcb"/*åå…«*/,
+	"\xca\xae\xbe\xc5"/*åä¹*/,"\xb6\xfe\xca\xae"/*äºŒå*/,
+	"\xd8\xa5\xd2\xbb"/*å»¿ä¸€*/,"\xd8\xa5\xb6\xfe"/*å»¿äºŒ*/,
+	"\xd8\xa5\xc8\xfd"/*å»¿ä¸‰*/,"\xd8\xa5\xcb\xc4"/*å»¿å››*/,
+	"\xd8\xa5\xce\xe5"/*å»¿äº”*/,"\xd8\xa5\xc1\xf9"/*å»¿å…­*/,
+	"\xd8\xa5\xc6\xdf"/*å»¿ä¸ƒ*/,"\xd8\xa5\xb0\xcb"/*å»¿å…«*/,
+	"\xd8\xa5\xbe\xc5"/*å»¿ä¹*/,"\xc8\xfd\xca\xae"/*ä¸‰å*/
 };
 
 static int GetDaysToYear(int year)
@@ -202,7 +213,7 @@ int y_im_nl_from_day(char *s,int year,int month,int day)
 		return -4;
 	LunarDay(&year,&month,&day,iSpanDays);
 	if(month>=1 && month<=12 && day>=1 && day<=30)
-		sprintf(s,"%s%s",nl_mon[month-1],nl_day[day-1]);
+		sprintf(s,"%s\xd4\xc2%s",nl_mon[month-1],nl_day[day-1]);
 	return 0;
 }
 
@@ -224,7 +235,7 @@ int y_im_nl_from_time(char *s,int64_t t)
 		return -3;
 	LunarDay(&year,&month,&day,iSpanDays);
 	if(month>=1 && month<=12 && day>=1 && day<=30)
-		sprintf(s,"%s%s",nl_mon[month-1],nl_day[day-1]);
+		sprintf(s,"%s\xd4\xc2%s",nl_mon[month-1],nl_day[day-1]);
 	return 0;
 }
 

@@ -25,37 +25,37 @@ static int PinyinGetCandwords(int mode);
 static int PinyinDoInput(int key);
 
 static Y_BIHUA_INFO YongBihua[32]={
-	{"…Ω","252"},		//a
-	{"∞À","34"},		//b
-	{"‹≥","122"},		//c
-	{"ÿº","4"},			//d
-	{"⁄‚","52"},		//e
-	{"∑Á","3534"},		//f
-	{"π§","121"},		//g
-	{"“ª","1"},			//h
-	{"≥§","3154"},		//i
-	{"Óƒ","31115"},		//j
-	{"ø⁄","251"},		//k
-	{"¡¶","53"},		//l
-	{"ƒæ","1234"},		//m
-	{"≈Æ","531"},		//n
-	{"‘¬","3511"},		//o
-	{"ÿØ","3"},			//p
-	{"·Î","353"},		//q
-	{"»’","2511"},		//r
-	{"Ê˘","551"},		//s
-	{"ÃÔ","25121"},		//t
-	{"ÿ≠","2"},			//u
-	{"•’","5"},			//v
-	{"âÂ","354"},		//w
-	{"‚‡","442"},		//x
-	{"”Í","14524444"},	//y
-	{"Â¡","454"},		//z
-	{"„ﬂ","441"},		//;
-	{0,0},				//'
-	{0,0},				//,
-	{0,0},				//.
-	{"ÿØ","3"},			//
+	{"\xc9\xbd","252"},		//a Â±±
+	{"\xb0\xcb","34"},		//b ÂÖ´
+	{"\xdc\xb3","122"},		//c Ëâπ
+	{"\xd8\xbc","4"},		//d ‰∏∂
+	{"\xda\xe2","52"},		//e Èòù
+	{"\xb7\xe7","3534"},	//f È£é
+	{"\xb9\xa4","121"},		//g Â∑•
+	{"\xd2\xbb","1"},		//h ‰∏Ä
+	{"\xb3\xa4","3154"},	//i Èïø
+	{"\xee\xc4","31115"},	//j ÈíÖ
+	{"\xbf\xda","251"},		//k Âè£
+	{"\xc1\xa6","53"},		//l Âäõ
+	{"\xc4\xbe","1234"},	//m Êú®
+	{"\xc5\xae","531"},		//n Â•≥
+	{"\xd4\xc2","3511"},	//o Êúà
+	{"\xd8\xaf","3"},		//p ‰∏ø
+	{"\xe1\xeb","353"},		//q Áä≠
+	{"\xc8\xd5","2511"},	//r Êó•
+	{"\xe6\xf9","551"},		//s Á∫ü
+	{"\xcc\xef","25121"},	//t Áî∞
+	{"\xd8\xad","2"},		//u ‰∏®
+	{"\xa5\xd5","5"},		//v „Éï
+	{"\x89\xe5","354"},		//w Â§ä
+	{"\xe2\xe0","442"},		//x ÂøÑ
+	{"\xd3\xea","14524444"},//y Èõ®
+	{"\xe5\xc1","454"},		//z Ëæ∂
+	{"\xe3\xdf","441"},		//; Ê∞µ
+	{0,0},					//'
+	{0,0},					//,
+	{0,0},					//.
+	{"\xd8\xaf","3"},		// ‰∏ø
 };
 
 L_EXPORT(EXTRA_IM EIM)={
@@ -367,12 +367,12 @@ static Y_BIHUA_INFO *TableGetBihuaConfig(void)
 		memset(YongBihua,0,sizeof(YongBihua));
 		for(i=0;i<5;i++)
 		{
-			static char *name[5]={"“ª","ÿ≠","•Œ","ÿº","•’"};
-			static char *code[5]={"1","2","3","4","5"};
+			static const char *name[5]={"\xd2\xbb"/*‰∏Ä*/,"\xd8\xad"/*‰∏®*/,"\xa5\xce"/*„Éé*/,"\xd8\xbc"/*‰∏∂*/,"\xa5\xd5"/*„Éï*/};
+			static const char *code[5]={"1","2","3","4","5"};
 			c=mb->bihua[i];
 			p=strchr(bihua_key,c)-bihua_key;
-			YongBihua[p].code=code[i];
-			YongBihua[p].name=name[i];
+			YongBihua[p].code=(char*)code[i];
+			YongBihua[p].name=(char*)name[i];
 		}
 		return YongBihua;
 	}
@@ -668,7 +668,7 @@ static void DoTipWhenCommit(void)
 {
 	if(ap_conf.begin==0 && ap_conf.user)
 	{
-		// auto_phraseµƒµ⁄»˝∏ˆ≤Œ ˝ø…”√”⁄±£¥Ê ÷ª˙¡™œµ»ÀµΩ”√ªß¥ ø‚
+		// auto_phraseÁöÑÁ¨¨‰∏â‰∏™ÂèÇÊï∞ÂèØÁî®‰∫é‰øùÂ≠òÊâãÊú∫ËÅîÁ≥ª‰∫∫Âà∞Áî®Êà∑ËØçÂ∫ì
 		struct y_mb_ci *c;
 		c=y_mb_ci_exist(mb,EIM.StringGet,Y_MB_DIC_TEMP);
 		if(c!=NULL)
@@ -677,7 +677,10 @@ static void DoTipWhenCommit(void)
 			mb->dirty++;
 			y_mb_save_user(mb);
 			if(EIM.ShowTip!=NULL)
-				EIM.ShowTip("¡Ÿ ±¥ ◊™Œ™”√ªß¥ £∫%s",EIM.StringGet);
+				EIM.ShowTip(
+						// "‰∏¥Êó∂ËØçËΩ¨‰∏∫Áî®Êà∑ËØçÔºö%s",
+						"\xc1\xd9\xca\xb1\xb4\xca\xd7\xaa\xce\xaa\xd3\xc3\xbb\xa7\xb4\xca\xa3\xba%s",
+						EIM.StringGet);
 		}
 	}
 	if(ap_conf.begin!=0 || (tip_exist && EIM.ShowTip!=NULL) || mb->error || mb->code_hint)
@@ -713,12 +716,15 @@ static void DoTipWhenCommit(void)
 					mb->dirty++;
 					y_mb_save_user(mb);
 					if(EIM.ShowTip!=NULL)
-						EIM.ShowTip("¡Ÿ ±¥ ◊™Œ™”√ªß¥ £∫%s",EIM.StringGet);
+						EIM.ShowTip(
+								//"‰∏¥Êó∂ËØçËΩ¨‰∏∫Áî®Êà∑ËØçÔºö%s",
+								"\xc1\xd9\xca\xb1\xb4\xca\xd7\xaa\xce\xaa\xd3\xc3\xbb\xa7\xb4\xca\xa3\xba%s",
+								EIM.StringGet);
 				}
 			}
 		}
 	}
-	/* ∂‘¡¨–¯ ‰≥ˆµ•◊÷Ã· æ“—æ≠¥Ê‘⁄µƒ¥ ◊È */
+	/* ÂØπËøûÁª≠ËæìÂá∫ÂçïÂ≠óÊèêÁ§∫Â∑≤ÁªèÂ≠òÂú®ÁöÑËØçÁªÑ */
 	if(tip_exist && EIM.ShowTip!=NULL && zi_output>1)
 	{
 		int i;
@@ -734,7 +740,7 @@ static void DoTipWhenCommit(void)
 			if(y_mb_get_exist_code(mb,temp,code)>0)
 			{
 				sprintf(temp+pos,"(%s)",code);
-				EIM.ShowTip("¥ ◊È¥Ê‘⁄£∫%s",temp);
+				EIM.ShowTip("\xb4\xca\xd7\xe9\xb4\xe6\xd4\xda\xa3\xba%s"/*ËØçÁªÑÂ≠òÂú®Ôºö%s*/,temp);
 				break;
 			}
 		}
@@ -768,12 +774,12 @@ static void DoTipWhenCommit(void)
 				{
 					/*if(tip[0]==0)
 					{
-						strcpy(tip,EIM.Translate("ÃÌº”¡Ÿ ±¥ £∫"));
+						strcpy(tip,EIM.Translate("Ê∑ªÂä†‰∏¥Êó∂ËØçÔºö"));
 						strcat(tip,temp);
 					}
 					else
 					{
-						strcat(tip,"£¨");
+						strcat(tip,"Ôºå");
 						strcat(tip,temp);
 					}*/
 				}
@@ -791,7 +797,7 @@ static void DoTipWhenCommit(void)
 			ret=y_mb_find_simple_code(mb,EIM.StringGet,EIM.CodeInput,temp,hz_filter,tip_simple);
 			if(ret==1)
 			{
-				EIM.ShowTip("ºÚ¬Î¥Ê‘⁄£∫%s",temp);
+				EIM.ShowTip("\xbc\xf2\xc2\xeb\xb4\xe6\xd4\xda\xa3\xba%s"/*ÁÆÄÁ†ÅÂ≠òÂú®Ôºö%s*/,temp);
 			}
 		}
 	}
@@ -819,7 +825,7 @@ static char *TableGetCandWord(int index)
 			return NULL;
 	}
 
-	//  ÷π§º”¥ 	
+	// ÊâãÂ∑•Âä†ËØç	
 	if(InsertMode)
 	{
 		if(index!=EIM.SelectIndex)
@@ -838,13 +844,13 @@ static char *TableGetCandWord(int index)
 	}
 	strcpy(EIM.StringGet,ret);
 
-	// ¡™œÎ¥ ◊Èµ˜∆µ
+	// ËÅîÊÉ≥ËØçÁªÑË∞ÉÈ¢ë
 	if(assoc_mode && assoc_handle && assoc_move)
 	{
 		y_assoc_move(assoc_handle,ret);
 	}
 
-	// ¥ ◊È◊‘∂Øµ˜∆µ
+	// ËØçÁªÑËá™Âä®Ë∞ÉÈ¢ë
 	if(auto_move && 
 			EIM.CodeLen>=auto_move_len[0] && EIM.CodeLen<=auto_move_len[1] && 
 			(EIM.CurCandPage!=0 || index!=0) && 
@@ -953,7 +959,7 @@ static int TableUpdateAssoc(int *mode)
 	{
 		EIM.CodeLen=0;
 		EIM.CodeInput[0]=0;
-		strcpy(EIM.StringGet,EIM.Translate(hz_trad?"œ‡ÍP◊÷‘~£∫":"¡™œÎ£∫"));
+		strcpy(EIM.StringGet,EIM.Translate(hz_trad?"\xcf\xe0\xea\x50\xd7\xd6\xd4\x7e\xa3\xba"/*Áõ∏ÈóúÂ≠óË©ûÔºö*/:"\xc1\xaa\xcf\xeb\xa3\xba"/*ËÅîÊÉ≥Ôºö*/));
 		PhraseListCount=g->count;
 		EIM.CandPageCount=PhraseListCount/EIM.CandWordMax+((PhraseListCount%EIM.CandWordMax)?1:0);
 		*mode=PAGE_FIRST;
@@ -1159,7 +1165,7 @@ static int TableOnVirtQuery(const char *ph)
 	if(g->count)
 	{
 		EIM.WorkMode=EIM_WM_QUERY;
-		strcpy(EIM.StringGet,EIM.Translate("∑¥≤È£∫"));
+		strcpy(EIM.StringGet,EIM.Translate("\xb7\xb4\xb2\xe9\xa3\xba"/*ÂèçÊü•Ôºö*/));
 		strcpy(EIM.CodeInput,ph);
 		EIM.CaretPos=-1;
 		PhraseListCount=g->count;
@@ -1199,7 +1205,7 @@ static int TableOnVirtAdd(const char *ph)
 	
 	if(g->count)
 	{
-		strcpy(EIM.StringGet,EIM.Translate(hz_trad?"æé¥a£∫":"±‡¬Î£∫"));
+		strcpy(EIM.StringGet,EIM.Translate(hz_trad?"\xbe\x8e\xb4\x61\xa3\xba"/*Á∑®Á¢ºÔºö*/:"\xb1\xe0\xc2\xeb\xa3\xba"/*ÁºñÁ†ÅÔºö*/));
 		cset_prepend(&cs,(CSET_GROUP*)g);
 		PhraseListCount=cset_count(&cs);
 		InsertMode=1;
@@ -1480,7 +1486,7 @@ static int TableDoInput(int key)
 		{
 			hz_filter=!hz_filter;
 			hz_filter_temp=hz_filter;
-			EIM.ShowTip("∫∫◊÷π˝¬À£∫%s",hz_filter?"ø™∆Ù":"πÿ±’");
+			EIM.ShowTip("\xba\xba\xd7\xd6\xb9\xfd\xc2\xcb\xa3\xba%s"/*Ê±âÂ≠óËøáÊª§Ôºö%s*/,hz_filter?"\xbf\xaa\xc6\xf4"/*ÂºÄÂêØ*/:"\xb9\xd8\xb1\xd5"/*ÂÖ≥Èó≠*/);
 			return IMR_BLOCK;
 		}
 		hz_filter=1;
@@ -1733,7 +1739,7 @@ LIST:
 		mb->ctx.result_filter_ext=0;
 		if(hz_filter_show && hz_filter && !hz_filter_temp)
 		{
-			/* ÷ªœ‘ æ∑«≥£”√∫∫◊÷£¨’‚¿Ô π”√result_match“‘ªÒµ√◊Óæ´»∑µƒ∆•≈‰ */
+			/* Âè™ÊòæÁ§∫ÈùûÂ∏∏Áî®Ê±âÂ≠óÔºåËøôÈáå‰ΩøÁî®result_match‰ª•Ëé∑ÂæóÊúÄÁ≤æÁ°ÆÁöÑÂåπÈÖç */
 			int c1,c2;
 			if(mb->match) mb->ctx.result_match=1;
 			c1=y_mb_set(mb,EIM.CodeInput,EIM.CodeLen,1);
@@ -1746,7 +1752,7 @@ LIST:
 			}
 			else if(c2==0)
 			{
-				/* »Áπ˚∑¢…˙ø’¬Î£¨‘Ú‘⁄∆’Õ®match=1œ¬≤È—Ø£¨“‘±„∫Û–¯∑«≥£”√◊÷ƒ‹¥Ú≥ˆ */
+				/* Â¶ÇÊûúÂèëÁîüÁ©∫Á†ÅÔºåÂàôÂú®ÊôÆÈÄömatch=1‰∏ãÊü•ËØ¢Ôºå‰ª•‰æøÂêéÁª≠ÈùûÂ∏∏Áî®Â≠óËÉΩÊâìÂá∫ */
 				c1=y_mb_set(mb,EIM.CodeInput,EIM.CodeLen,1);
 				c2=y_mb_set(mb,EIM.CodeInput,EIM.CodeLen,0);
 				if(c2>c1)
@@ -2235,9 +2241,9 @@ DISPLAY:
 			if(tip_main)
 			{
 				if(zi_mode)
-					EIM.ShowTip("Ω¯»Îµ•◊÷ƒ£ Ω");
+					EIM.ShowTip("\xbd\xf8\xc8\xeb\xb5\xa5\xd7\xd6\xc4\xa3\xca\xbd"/*ËøõÂÖ•ÂçïÂ≠óÊ®°Âºè*/);
 				else
-					EIM.ShowTip("¿Îø™µ•◊÷ƒ£ Ω");
+					EIM.ShowTip("\xc0\xeb\xbf\xaa\xb5\xa5\xd7\xd6\xc4\xa3\xca\xbd"/*Á¶ªÂºÄÂçïÂ≠óÊ®°Âºè*/);
 			}
 			zi_mode|=0x02;
 			return IMR_CLEAN;
@@ -2417,16 +2423,16 @@ static int TableCall(int index,...)
 }
 
 /**********************************************************************
- * ∆¥“ÙΩ”ø⁄
+ * ÊãºÈü≥Êé•Âè£
  *********************************************************************/
-static char CodeGet[MAX_CODE_LEN+1];		// “—æ≠±ª—°‘Òµƒ∆¥“Ù
-static int CodeGetLen;						// ±ª—°‘Ò∆¥“Ùµƒ≥§∂»
-static int CodeGetCount;					// —°‘Ò¡À∂‡…Ÿ¥À∆¥“Ù
-static int CodeMatch;						// ∆•≈‰µƒ∆¥“Ù≥§∂»
-static int AssistMode;						//  «∑Ò¥¶”⁄ ‰»Îº‰Ω”∏®÷˙¬Î◊¥Ã¨
-static char AssistCode[4];					// µ±«∞ π”√µƒº‰Ω”∏®÷˙¬Î
-static uint8_t PinyinStep[MAX_CODE_LEN];	// ∆¥“Ù«–∑÷µƒ≥§∂»
-static bool PySwitch;						// ∆¥“Ù «∑Òæ≠π˝ ÷π§«–∑÷
+static char CodeGet[MAX_CODE_LEN+1];		// Â∑≤ÁªèË¢´ÈÄâÊã©ÁöÑÊãºÈü≥
+static int CodeGetLen;						// Ë¢´ÈÄâÊã©ÊãºÈü≥ÁöÑÈïøÂ∫¶
+static int CodeGetCount;					// ÈÄâÊã©‰∫ÜÂ§öÂ∞ëÊ≠§ÊãºÈü≥
+static int CodeMatch;						// ÂåπÈÖçÁöÑÊãºÈü≥ÈïøÂ∫¶
+static int AssistMode;						// ÊòØÂê¶Â§Ñ‰∫éËæìÂÖ•Èó¥Êé•ËæÖÂä©Á†ÅÁä∂ÊÄÅ
+static char AssistCode[4];					// ÂΩìÂâç‰ΩøÁî®ÁöÑÈó¥Êé•ËæÖÂä©Á†Å
+static uint8_t PinyinStep[MAX_CODE_LEN];	// ÊãºÈü≥ÂàáÂàÜÁöÑÈïøÂ∫¶
+static bool PySwitch;						// ÊãºÈü≥ÊòØÂê¶ÁªèËøáÊâãÂ∑•ÂàáÂàÜ
 
 #define PY_SWITCH_RESET		0
 #define PY_SWITCH_PREV		-1
@@ -2434,14 +2440,14 @@ static bool PySwitch;						// ∆¥“Ù «∑Òæ≠π˝ ÷π§«–∑÷
 
 typedef struct {
 	CSET_GROUP;
-	int mark;								// º‰Ω”∏®÷˙¬ÎΩ·π˚÷–Extraµƒø™ ºŒª÷√
-	char pinyin[16];						// ∂ÓÕ‚∫Ú—°µƒ∆¥“Ù
-	char codetip[16];						// ◊÷µƒ±‡¬ÎÃ· æ
-	struct y_mb_item *zi;					// ∂ÓÕ‚µƒ∫Ú—°
-	LArray *arr;							// ƒ£∫˝“Ù∫Ú—°
+	int mark;								// Èó¥Êé•ËæÖÂä©Á†ÅÁªìÊûú‰∏≠ExtraÁöÑÂºÄÂßã‰ΩçÁΩÆ
+	char pinyin[16];						// È¢ùÂ§ñÂÄôÈÄâÁöÑÊãºÈü≥
+	char codetip[16];						// Â≠óÁöÑÁºñÁ†ÅÊèêÁ§∫
+	struct y_mb_item *zi;					// È¢ùÂ§ñÁöÑÂÄôÈÄâ
+	LArray *arr;							// Ê®°Á≥äÈü≥ÂÄôÈÄâ
 }EXTRA_ZI;
 static EXTRA_ZI ExtraZi;
-static int PredictCalcMark;					// º‰Ω”∏®÷˙¬ÎΩ·π˚÷–PredictµƒΩ· ¯Œª÷√
+static int PredictCalcMark;					// Èó¥Êé•ËæÖÂä©Á†ÅÁªìÊûú‰∏≠PredictÁöÑÁªìÊùü‰ΩçÁΩÆ
 
 static void ExtraZiReset(void)
 {
@@ -2671,7 +2677,7 @@ static int AdjustPrevStep(int start,int cur,int test)
 	return cur-step;
 }
 
-// ‘⁄≤ª∞¸∫¨ø’∏Òµƒ«Èøˆœ¬Ω¯––«–∑÷
+// Âú®‰∏çÂåÖÂê´Á©∫Ê†ºÁöÑÊÉÖÂÜµ‰∏ãËøõË°åÂàáÂàÜ
 static int PinyinSegmentRecursive(const char *code,int len,int filter,uint8_t steps[],int *pos)
 {
 	int good=len,less;
@@ -2685,7 +2691,7 @@ static int PinyinSegmentRecursive(const char *code,int len,int filter,uint8_t st
 		int match=y_mb_max_match(mb,code,good,-1,filter,&good,&less);
 		if(code[match]==0)
 		{
-			// Œ“√«‘⁄æ‰Œ≤
+			// Êàë‰ª¨Âú®Âè•Â∞æ
 			temp[0]=match;
 			best=match;
 			count=1;
@@ -2882,11 +2888,11 @@ static int SPDoSearch(int adjust)
 		}
 	}
 
-	// À´∆¥«Èøˆœ¬¥Ú»´∆¥¬Î±Ìµƒ◊‘∂®“Â±‡¬Î
+	// ÂèåÊãºÊÉÖÂÜµ‰∏ãÊâìÂÖ®ÊãºÁ†ÅË°®ÁöÑËá™ÂÆö‰πâÁºñÁ†Å
 	if(!AssistMode && CodeGetLen==0 && EIM.CodeLen>=2 && EIM.CodeLen<=4 && 
 		EIM.CaretPos==EIM.CodeLen &&
-		!py2_is_valid_quanpin(EIM.CodeInput) &&				// ≤ªƒ‹ «∫œ∑®µƒ»´∆¥
-		!(EIM.CodeLen==2 && py2_is_valid_sp(EIM.CodeInput)))	// ≤ªƒ‹ «∫œ∑®µƒÀ´∆¥
+		!py2_is_valid_quanpin(EIM.CodeInput) &&				// ‰∏çËÉΩÊòØÂêàÊ≥ïÁöÑÂÖ®Êãº
+		!(EIM.CodeLen==2 && py2_is_valid_sp(EIM.CodeInput)))	// ‰∏çËÉΩÊòØÂêàÊ≥ïÁöÑÂèåÊãº
 	{
 		mb->ctx.result_match=1;
 		mb->pinyin=0;
@@ -2914,7 +2920,7 @@ static int SPDoSearch(int adjust)
 		mb->ctx.result_match=0;
 	}
 
-	// ¥¶¿Ìµ•◊÷∫Õ¥ ◊È∏®÷˙¬Î£¨º¥ πCodeLen!=0 ±“≤“™¥¶¿Ì£¨…˙≥…æ‰◊” ±Œﬁ∑®∫‹∫√¥¶¿Ìµ•◊÷∏®÷˙¬Îµƒ«Èøˆ
+	// Â§ÑÁêÜÂçïÂ≠óÂíåËØçÁªÑËæÖÂä©Á†ÅÔºåÂç≥‰ΩøCodeLen!=0Êó∂‰πüË¶ÅÂ§ÑÁêÜÔºåÁîüÊàêÂè•Â≠êÊó∂Êó†Ê≥ïÂæàÂ•ΩÂ§ÑÁêÜÂçïÂ≠óËæÖÂä©Á†ÅÁöÑÊÉÖÂÜµ
 	if(!AssistMode && /*CodeGetLen==0 && */(EIM.CodeLen&1) &&
 			EIM.CaretPos==EIM.CodeLen && mb->ass_mb &&
 			(EIM.CodeLen==3 || (EIM.CodeLen>=5  && CodeMatch==EIM.CodeLen-1)))
@@ -2951,7 +2957,7 @@ static int SPDoSearch(int adjust)
 		}
 		mb->ctx.result_match=0;
 	}
-	// À´∆¥À´∏®
+	// ÂèåÊãºÂèåËæÖ
 	if(AssistMode && CodeGetLen==0 && EIM.CodeLen==4 && EIM.CaretPos==4 && mb->ass_mb)
 	{
 		strcpy(temp,EIM.CodeInput);temp[2]=0;
@@ -2983,7 +2989,7 @@ static int SPDoSearch(int adjust)
 			mb->ctx.result_match=0;
 		}
 	}
-	// ¬Î±Ì÷–¥¯$µƒ∫Ú—°
+	// Á†ÅË°®‰∏≠Â∏¶$ÁöÑÂÄôÈÄâ
 	if(CodeGetLen==0 && EIM.CodeLen>=2 && EIM.CodeLen<=8 && EIM.CaretPos==EIM.CodeLen && mb->sp_custom)
 	{
 		struct y_mb_sp_custom_item *cit=l_hash_table_lookup(mb->sp_custom,EIM.CodeInput);
@@ -3081,7 +3087,7 @@ static int SPDoSearch(int adjust)
 			{
 				if(len==1)
 				{
-					// len=1 ±£¨≤ªƒ‹‘ŸÕ˘«∞ÕÀ¡À£¨µ±«∞æÕ «Œ®“ªø…—°µƒ±‡¬Î≥§∂»
+					// len=1Êó∂Ôºå‰∏çËÉΩÂÜçÂæÄÂâçÈÄÄ‰∫ÜÔºåÂΩìÂâçÂ∞±ÊòØÂîØ‰∏ÄÂèØÈÄâÁöÑÁºñÁ†ÅÈïøÂ∫¶
 					CodeMatch=1;
 					break;
 				}
@@ -3259,16 +3265,16 @@ static int PinyinDoSearch(int adjust)
 		if(mb->yong && EIM.CodeLen<mb->split*2+1)
 			break;
 			
-		// œ÷‘⁄Œ“√«–Ë“™æ´»∑∆•≈‰µƒƒ£ Ω
+		// Áé∞Âú®Êàë‰ª¨ÈúÄË¶ÅÁ≤æÁ°ÆÂåπÈÖçÁöÑÊ®°Âºè
 		mb->ctx.result_match=1;
 		
-		// »Áπ˚¬Î±Ì÷–”–∂‘”¶µƒ±‡¬Î£¨ƒ«√¥Œ“√«æÕ≤ª¥¶¿Ì÷±Ω”∏®÷˙¬Îµƒ«Èøˆ
+		// Â¶ÇÊûúÁ†ÅË°®‰∏≠ÊúâÂØπÂ∫îÁöÑÁºñÁ†ÅÔºåÈÇ£‰πàÊàë‰ª¨Â∞±‰∏çÂ§ÑÁêÜÁõ¥Êé•ËæÖÂä©Á†ÅÁöÑÊÉÖÂÜµ
 		count=y_mb_set(mb,EIM.CodeInput,EIM.CodeLen,hz_filter_temp);
 		if(count>0)
 		{
 			if(EIM.CodeLen==mb->split+1)
 			{
-				// »Áπ˚‘⁄µ•◊÷º”∏®÷˙¬ÎµƒŒª÷√¬Î±Ì÷–÷±Ω””–±‡¬Î£¨ƒ«√¥÷±Ω”∑µªÿ£¨≤ª“™‘Ÿ’“µ√µ⁄“ª∏ˆ¬ÎŒªµƒµ•◊÷¡À
+				// Â¶ÇÊûúÂú®ÂçïÂ≠óÂä†ËæÖÂä©Á†ÅÁöÑ‰ΩçÁΩÆÁ†ÅË°®‰∏≠Áõ¥Êé•ÊúâÁºñÁ†ÅÔºåÈÇ£‰πàÁõ¥Êé•ËøîÂõûÔºå‰∏çË¶ÅÂÜçÊâæÂæóÁ¨¨‰∏Ä‰∏™Á†Å‰ΩçÁöÑÂçïÂ≠ó‰∫Ü
 				CodeMatch=EIM.CodeLen;
 				cset_mb_group_set(&cs,mb,count);
 				PhraseListCount=cset_count(&cs);
@@ -3407,7 +3413,7 @@ static int PinyinDoSearch(int adjust)
 		}
 		else if(mb->split==CodeMatch && mb->simple && (CodeGetCount>0 || EIM.CodeLen>CodeMatch))
 		{
-			// ‘⁄◊Èæ‰—°◊÷«Èøˆœ¬£¨≤ªøº¬«simple≤Œ ˝
+			// Âú®ÁªÑÂè•ÈÄâÂ≠óÊÉÖÂÜµ‰∏ãÔºå‰∏çËÄÉËôësimpleÂèÇÊï∞
 			i=mb->split;
 			ExtraZiFill(EIM.CodeInput,i,0);
 			if(ExtraZi.count>0)
@@ -3509,7 +3515,7 @@ static char *PinyinGetCandWord(int index)
 	if(ExtraZi.count>0 && ((cset_calc_group_count(&cs)==0 && pos>=PhraseListCount-ExtraZi.count) ||
 			(cset_calc_group_count(&cs)>0 && pos>=ExtraZi.mark)))
 	{
-		//  ‰≥ˆExtraZiµƒ«Èøˆ
+		// ËæìÂá∫ExtraZiÁöÑÊÉÖÂÜµ
 		int step;
 		if(strlen(EIM.StringGet)+strlen(ret)>Y_MB_DATA_SIZE)
 			return NULL;
@@ -3533,7 +3539,7 @@ static char *PinyinGetCandWord(int index)
 		if((cset_calc_group_count(&cs)>0 && pos<PredictCalcMark) ||
 				(cset_calc_group_count(&cs)==0 && pos<cset_predict_group_count(&cs)))
 		{
-			//  ‰≥ˆ’˚æ‰µƒ«Èøˆ
+			// ËæìÂá∫Êï¥Âè•ÁöÑÊÉÖÂÜµ
 			int CodeReal;
 			CodeGetCount++;
 			PinyinStripInput();
@@ -3738,7 +3744,7 @@ static int PinyinGetCandwords(int mode)
 		cset_prepend(&cs,(CSET_GROUP*)g);
 		EIM.CodeLen=0;
 		EIM.CodeInput[0]=0;
-		strcpy(EIM.StringGet,EIM.Translate(hz_trad?"œ‡ÍP◊÷‘~£∫":"¡™œÎ£∫"));
+		strcpy(EIM.StringGet,EIM.Translate(hz_trad?"\xcf\xe0\xea\x50\xd7\xd6\xd4\x7e\xa3\xba"/*Áõ∏ÈóúÂ≠óË©ûÔºö*/:"\xc1\xaa\xcf\xeb\xa3\xba"/*ËÅîÊÉ≥Ôºö*/));
 		ExtraZiReset();
 		PhraseListCount=g->count;
 		EIM.CandPageCount=PhraseListCount/max+((PhraseListCount%max)?1:0);
@@ -3858,7 +3864,7 @@ static void PinyinSetAssistCode(const char *s)
 
 static int PinyinDoSearchAssistMode(int adjust)
 {
-	if(SP)
+	if(SP || mb->split==2)
 	{
 		// reset SP 2+2 mode first
 		int old=AssistMode;
@@ -4148,7 +4154,7 @@ static int PinyinDoInput(int key)
 			return IMR_NEXT;
 		if(InsertMode || CodeGetLen>0 || CodeMatch!=EIM.CodeLen)
 		{
-			EIM.ShowTip("µ±«∞¥¶‘⁄≤ªƒ‹…æ¥ µƒ◊¥Ã¨");
+			EIM.ShowTip("\xb5\xb1\xc7\xb0\xb4\xa6\xd4\xda\xb2\xbb\xc4\xdc\xc9\xbe\xb4\xca\xb5\xc4\xd7\xb4\xcc\xac"/*ÂΩìÂâçÂ§ÑÂú®‰∏çËÉΩÂà†ËØçÁöÑÁä∂ÊÄÅ*/);
 			return IMR_BLOCK;
 		}
 		if(SP)
@@ -4164,7 +4170,7 @@ static int PinyinDoInput(int key)
 		ret=y_mb_del_phrase(mb,code,EIM.CandTable[EIM.SelectIndex]);
 		if(ret==-1)
 		{
-			EIM.ShowTip("…æ≥˝ ß∞‹");
+			EIM.ShowTip("\xc9\xbe\xb3\xfd\xca\xa7\xb0\xdc"/*Âà†Èô§Â§±Ë¥•*/);
 			return IMR_BLOCK;
 		}
 		TableReset();
@@ -4216,6 +4222,8 @@ static int PinyinDoInput(int key)
 			(key==key_move_up)?-1:1);
 		if(ret==-1)
 			return IMR_BLOCK;
+		if(py_reorder_cand==1 && mb->split==2 && EIM.CodeLen==4 && !CodeGetLen)
+			cset_reorder_mb_cand(&cs,(LCmpDataFunc)cset_ci_first_cmp,NULL);
 		PinyinGetCandwords(PAGE_REFRESH);
 		return IMR_DISPLAY;
 	}
@@ -4232,7 +4240,7 @@ static int PinyinDoInput(int key)
 		{
 			hz_filter=!hz_filter;
 			hz_filter_temp=hz_filter;
-			EIM.ShowTip("∫∫◊÷π˝¬À£∫%s",hz_filter?"ø™∆Ù":"πÿ±’");
+			EIM.ShowTip("\xba\xba\xd7\xd6\xb9\xfd\xc2\xcb\xa3\xba%s"/*Ê±âÂ≠óËøáÊª§Ôºö%s*/,hz_filter?"\xbf\xaa\xc6\xf4"/*ÂºÄÂêØ*/:"\xb9\xd8\xb1\xd5"/*ÂÖ≥Èó≠*/);
 			return IMR_BLOCK;
 		}
 		hz_filter=1;
@@ -4343,7 +4351,7 @@ static int PinyinDoInput(int key)
 				l_predict_simple_mode=-1;
 				PinyinDoSearch(PY_SWITCH_CUR);
 
-				// »Áπ˚√ª”–∑¢œ÷∑˚∫œµƒ2+2÷±Ω”∏®÷˙¬Î£¨ƒ«√¥±£≥÷º‰Ω”∏®÷˙¬Î–Œ Ω
+				// Â¶ÇÊûúÊ≤°ÊúâÂèëÁé∞Á¨¶ÂêàÁöÑ2+2Áõ¥Êé•ËæÖÂä©Á†ÅÔºåÈÇ£‰πà‰øùÊåÅÈó¥Êé•ËæÖÂä©Á†ÅÂΩ¢Âºè
 				if(cset_calc_group_count(&cs)==0)
 				{
 					AssistMode=1;
@@ -4351,7 +4359,7 @@ static int PinyinDoInput(int key)
 					return IMR_DISPLAY;
 				}
 
-				// ”–Àƒ¬Îµƒ¥ µƒª∞£¨±£≥÷∏®÷˙¬Îƒ£ Ω£¨’‚—˘∫Û–¯ø…“‘ºÃ–¯Ω¯––¥ º‰Ω”∏®÷˙¬Î
+				// ÊúâÂõõÁ†ÅÁöÑËØçÁöÑËØùÔºå‰øùÊåÅËæÖÂä©Á†ÅÊ®°ÂºèÔºåËøôÊ†∑ÂêéÁª≠ÂèØ‰ª•ÁªßÁª≠ËøõË°åËØçÈó¥Êé•ËæÖÂä©Á†Å
 				if(mb->ctx.result_first)
 				{
 					struct y_mb_ci *c;
@@ -4472,7 +4480,7 @@ L_EXPORT(int tool_optimize(void *arg,void **out))
 	mb_arg.dicts=EIM.GetConfig(NULL,"dicts");
 	if(!mb_arg.dicts || !mb_arg.dicts[0])
 		mb_arg.dicts=EIM.GetConfig("table","dicts");
-	/* MB_FLAG_SLOW ª·‘⁄¥Û¬Î±Ìœ¬±‰µ√∫‹¬˝ */
+	/* MB_FLAG_SLOW ‰ºöÂú®Â§ßÁ†ÅË°®‰∏ãÂèòÂæóÂæàÊÖ¢ */
 	mb=y_mb_load(temp,/*MB_FLAG_SLOW|*/MB_FLAG_NOUSER|MB_FLAG_NODICTS,NULL);
 	if(!mb)
 		return -1;

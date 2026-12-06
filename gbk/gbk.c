@@ -17,7 +17,7 @@ static int GbkDestroy(void);
 static int GbkDoInput(int key);
 
 L_EXPORT(EXTRA_IM EIM)={
-	"ƒ⁄¬Î",
+	"\xc4\xda\xc2\xeb"/*ÂÜÖÁ†Å*/,
 	.Reset			=	GbkReset,
 	.DoInput		=	GbkDoInput,
 	.GetCandWords	=	GbkGetCandWords,
@@ -131,15 +131,44 @@ static int GbkDestroy(void)
 	return 0;
 }
 
+static int GbkOnVirtQueryX(const char *ph)
+{
+	int len=strlen(ph);
+	if(len<=0 || len*4>MAX_CAND_LEN)
+		return IMR_BLOCK;
+	char temp[MAX_CAND_LEN+1];
+	len=l_bin2hex(temp,ph,len);
+	EIM.WorkMode=EIM_WM_QUERY;
+	EIM.CandWordCount=1;
+	EIM.CandPageCount=1;
+	EIM.CurCandPage=1;
+	EIM.SelectIndex=0;
+	strcpy(EIM.StringGet,EIM.Translate("\xb7\xb4\xb2\xe9\xa3\xba"/*ÂèçÊü•Ôºö*/));
+	EIM.CodeTips[0][0]=EIM.CodeTips[1][0]=EIM.CodeTips[2][0]=0;
+	strcpy(EIM.CodeInput,ph);
+	char *p=EIM.CandTable[0];
+	for(int i=0;i<len;i+=2)
+	{
+		*p++='\\';
+		*p++='x';
+		*p++=temp[i];
+		*p++=temp[i+1];
+	}
+	*p=0;
+	return IMR_DISPLAY;
+}
+
 static int GbkOnVirtQuery(const char *ph)
 {
 	if(!ph)
 		return IMR_BLOCK;
 	int len=l_gb_strlen(ph,-1);
+	if(len>1)
+		return GbkOnVirtQueryX(ph);
 	if(len!=1)
 		return IMR_BLOCK;
 	EIM.WorkMode=EIM_WM_QUERY;
-	strcpy(EIM.StringGet,EIM.Translate("∑¥≤È£∫"));
+	strcpy(EIM.StringGet,EIM.Translate("\xb7\xb4\xb2\xe9\xa3\xba"/*ÂèçÊü•Ôºö*/));
 	EIM.CodeTips[0][0]=EIM.CodeTips[1][0]=EIM.CodeTips[2][0]=0;
 	strcpy(EIM.CodeInput,ph);
 	uint32_t ch=l_gb_to_char((const uint8_t*)ph);

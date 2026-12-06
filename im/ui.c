@@ -298,7 +298,7 @@ int ui_loop(void)
 static void get_workarea (int *x, int *y, int *width, int *height)
 {
 #if 0
-	// ÔİÊ±²»ÓÃ£¬µÈ½«À´È·¶¨Ä³Ğ©×ÀÃæ²»ÄÜÕıÈ·»ñÈ¡¸ÃĞÅÏ¢ÔÙÆôÓÃ
+	// æš‚æ—¶ä¸ç”¨ï¼Œç­‰å°†æ¥ç¡®å®šæŸäº›æ¡Œé¢ä¸èƒ½æ­£ç¡®è·å–è¯¥ä¿¡æ¯å†å¯ç”¨
 	const char *tmp=y_im_get_config_data("main","workarea");
 	if(tmp && tmp[0])
 	{
@@ -315,7 +315,7 @@ static void get_workarea (int *x, int *y, int *width, int *height)
 
 	if(is_wayland)
 	{
-		// wayland±¾ÉíÎŞ·¨»ñÈ¡¹¤×÷ÇøÓò£¬ÓÃx11À´»ñÈ¡
+		// waylandæœ¬èº«æ— æ³•è·å–å·¥ä½œåŒºåŸŸï¼Œç”¨x11æ¥è·å–
 		void ybus_xim_get_workarea(int *x, int *y, int *width, int *height);
 		ybus_xim_get_workarea(x,y,width,height);
 		// printf("%d %d %d %d\n",*x,*y,*width,*height);
@@ -1974,7 +1974,7 @@ int ui_input_show(int show)
 	{
 		if(ybus_ibus_input_draw(InputTheme.line)==0)
 			return 0;
-		// ÔÚÕâÒÆ¶¯´°¿ÚÊÇÎªÁËĞŞ¸´gtk_widget_hideÖ®ºó¿ÉÄÜ×Ô¶¯ĞŞ¸Ä´°¿ÚÎ»ÖÃµÄbug
+		// åœ¨è¿™ç§»åŠ¨çª—å£æ˜¯ä¸ºäº†ä¿®å¤gtk_widget_hideä¹‹åå¯èƒ½è‡ªåŠ¨ä¿®æ”¹çª—å£ä½ç½®çš„bug
 		if(is_wayland)
 		{
 			// TODO:
@@ -2332,7 +2332,7 @@ void ui_show_message(const char *s)
 		"%s",
 		temp);
 	gtk_window_set_position(GTK_WINDOW(dlg),GTK_WIN_POS_CENTER);
-	y_im_str_encode(YT("YongÊäÈë·¨"),temp,0);
+	l_gb_to_utf8(YT("Yong\xca\xe4\xc8\xeb\xb7\xa8"/*è¾“å…¥æ³•*/),temp,sizeof(temp));
 	gtk_window_set_title(GTK_WINDOW(dlg),temp);
 	gtk_dialog_run(GTK_DIALOG(dlg));
 	gtk_widget_destroy(dlg);
@@ -2494,7 +2494,7 @@ static GMenu *im_list_menu2(void)
 	}
 
 	GMenu *group=g_menu_new();
-	y_im_str_encode(YT("Ä¬ÈÏ"),name,0);
+	l_gb_to_utf8(YT("\xc4\xac\xc8\xcf")/*é»˜è®¤*/,name,sizeof(name));
 	g_menu_append(group,name,"menu.im_default");
 	g_menu_append_section(menu,NULL,G_MENU_MODEL(group));
 	g_object_unref(group);

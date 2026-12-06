@@ -187,7 +187,7 @@ bool l_utf8_validate(const void *s,int len,void **end)
 		}
 		else if(c>=0xf0 && c<=0xf7)
 		{
-			if(len<=4)
+			if(len<4)
 				break;
 			if((p[1]&0xc0)!=0x80)
 				break;

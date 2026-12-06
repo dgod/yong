@@ -1350,20 +1350,20 @@ static void ShowCurrentState(CONNECT_ID *id)
 	int pos=0;
 	y_ui_cfg_ctrl("capslock",&capslock);
 	if(!capslock || !eim || !(eim->Flag&IM_FLAG_CAPITAL) || strchr(tip_focus,'C'))
-		pos=sprintf(tip,"%s",id->lang==LANG_CN?YT("ÖĞ"):YT("Ó¢"));
+		pos=sprintf(tip,"%s",id->lang==LANG_CN?YT("\xd6\xd0"/*ä¸­*/):YT("\xd3\xa2"/*è‹±*/));
 	else
 		pos=sprintf(tip,"A");
 	for(int i=0;tip_focus[i]!=0;i++)
 	{
 		switch(tip_focus[i]){
 			case 'b':
-				pos+=sprintf(tip+pos," %s",(id->lang==LANG_CN && id->biaodian==LANG_CN)?"¡£":".");
+				pos+=sprintf(tip+pos," %s",(id->lang==LANG_CN && id->biaodian==LANG_CN)?"ã€‚":".");
 				break;
 			case 'c':
-				pos+=sprintf(tip+pos," %s",id->corner==CORNER_FULL?"©–":"7Ÿ0");
+				pos+=sprintf(tip+pos," %s",id->corner==CORNER_FULL?"\xa9\x96"/*ã€‡*/:"\x81\x37\x9f\x30"/*â——*/);
 				break;
 			case 't':
-				pos+=sprintf(tip+pos," %s",id->trad==0?YT("¼ò"):YT("·±"));
+				pos+=sprintf(tip+pos," %s",id->trad==0?YT("\xbc\xf2"/*ç®€*/):YT("\xb7\xb1"/*ç¹*/));
 				break;
 			case 'C':
 			{
@@ -1558,11 +1558,11 @@ int YongHotKey(int key)
 				if(tip_focus[0])
 					ShowCurrentState(id);
 				else
-					y_ui_show_tip(YT("´ò¿ªÊäÈë·¨"));
+					y_ui_show_tip(YT("\xb4\xf2\xbf\xaa\xca\xe4\xc8\xeb\xb7\xa8"/*æ‰“å¼€è¾“å…¥æ³•*/));
 			}
 			else
 			{
-				y_ui_show_tip(YT("¹Ø±ÕÊäÈë·¨"));
+				y_ui_show_tip(YT("\xb9\xd8\xb1\xd5\xca\xe4\xc8\xeb\xb7\xa8"/*å…³é—­è¾“å…¥æ³•*/));
 			}
 		}
 #endif
@@ -1575,7 +1575,7 @@ int YongHotKey(int key)
 			int prev=id->lang;
 			YongSetLang(!id->lang);
 			if(prev!=id->lang && tip_main)
-				y_ui_show_tip(YT("ÇĞ»»µ½£º%s"),(id->lang==LANG_CN?YT("ÖĞÎÄ"):YT("Ó¢ÎÄ")));
+				y_ui_show_tip(YT("\xc7\xd0\xbb\xbb\xb5\xbd\xa3\xba%s"/*åˆ‡æ¢åˆ°ï¼š%s*/),(id->lang==LANG_CN?YT("\xd6\xd0\xce\xc4"/*ä¸­æ–‡*/):YT("\xd3\xa2\xce\xc4"/*è‹±æ–‡*/)));
 			return 1;
 		}
 	}
@@ -1585,7 +1585,7 @@ int YongHotKey(int key)
 		{
 			YongSetCorner(!id->corner);
 			if(tip_main)
-				y_ui_show_tip(YT("ÇĞ»»µ½£º%s"),(id->corner==CORNER_FULL?YT("È«½Ç"):YT("°ë½Ç")));
+				y_ui_show_tip(YT("\xc7\xd0\xbb\xbb\xb5\xbd\xa3\xba%s"/*åˆ‡æ¢åˆ°ï¼š%s*/),(id->corner==CORNER_FULL?YT("\xc8\xab\xbd\xc7"/*å…¨è§’*/):YT("\xb0\xeb\xbd\xc7"/*åŠè§’*/)));
 			return 1;
 		}
 	}
@@ -1595,7 +1595,9 @@ int YongHotKey(int key)
 		{
 			YongSetBiaodian(!id->biaodian);
 			if(tip_main)
-				y_ui_show_tip(YT("ÇĞ»»µ½£º%s"),(id->biaodian==LANG_CN?YT("ÖĞÎÄ±êµã"):YT("Ó¢ÎÄ±êµã")));
+				y_ui_show_tip(
+						YT("\xc7\xd0\xbb\xbb\xb5\xbd\xa3\xba%s"/*åˆ‡æ¢åˆ°ï¼š%s*/),
+						(id->biaodian==LANG_CN?YT("\xd6\xd0\xce\xc4\xb1\xea\xb5\xe3"/*ä¸­æ–‡æ ‡ç‚¹*/):YT("\xd3\xa2\xce\xc4\xb1\xea\xb5\xe3"/*è‹±æ–‡æ ‡ç‚¹*/)));
 			return 1;
 		}
 	}
@@ -1605,9 +1607,9 @@ int YongHotKey(int key)
 		{
 			const char *temp;
 			YongSetTrad(!id->trad);
-			temp=(id->trad==0?YT("¼òÌå"):YT("·±Ìå"));
+			temp=(id->trad==0?YT("\xbc\xf2\xcc\xe5"/*ç®€ä½“*/):YT("\xb7\xb1\xcc\xe5"/*ç¹ä½“*/));
 			if(tip_main)
-				y_ui_show_tip(YT("ÇĞ»»µ½£º%s"),temp);
+				y_ui_show_tip(YT("\xc7\xd0\xbb\xbb\xb5\xbd\xa3\xba%s"/*åˆ‡æ¢åˆ°ï¼š%s*/),temp);
 			return 1;
 		}
 	}
@@ -1786,7 +1788,7 @@ static void word_to_ch_select(const char *s)
 		int len=l_char_to_gb(temp[i],str);
 		l_ptr_array_append(arr,l_memdup0(str,len));
 	}
-	y_select_set(arr,YT("ÒÔ´Ê¶¨×Ö£º"));
+	y_select_set(arr,YT("\xd2\xd4\xb4\xca\xb6\xa8\xd7\xd6\xa3\xba"/*ä»¥è¯å®šå­—ï¼š*/));
 	y_ui_input_draw();
 	YONG_SHOW_SELECT();
 }
@@ -2155,7 +2157,7 @@ IMR_TEST:
 				}
 				else
 				{
-					// ÔÚ¿ÕÂëÊ±°´ÏÂÑ¡Ôñ¼ü£¬Ô­À´ÊÇ±£ÁôÔ­ÑùÏÔÊ¾£¬µ«»¹ÊÇÇå¿Õ±àÂëµÈ×´Ì¬±È½ÏºÃ
+					// åœ¨ç©ºç æ—¶æŒ‰ä¸‹é€‰æ‹©é”®ï¼ŒåŸæ¥æ˜¯ä¿ç•™åŸæ ·æ˜¾ç¤ºï¼Œä½†è¿˜æ˜¯æ¸…ç©ºç¼–ç ç­‰çŠ¶æ€æ¯”è¾ƒå¥½
 					if(eim->StringGet[0] || eim->CandWordCount)
 						ret=IMR_DISPLAY;
 					else
@@ -2264,7 +2266,7 @@ IMR_TEST:
 					return 1;
 				}
 				t=s2t_conv(&eim->CandTable[eim->SelectIndex][0]);
-				t2=strstr(t,"£¬");
+				t2=strstr(t,"ï¼Œ");
 				if(t2)
 				{
 					int i;
@@ -2290,7 +2292,7 @@ IMR_TEST:
 			{
 				const char *t,*t2;
 				t=s2t_conv(&eim->CandTable[eim->SelectIndex][0]);
-				t2=strstr(t,"£¬");
+				t2=strstr(t,"ï¼Œ");
 				if(t2)
 				{
 					int i;
@@ -2615,7 +2617,7 @@ void YongReloadAllTip(void)
 {
 	YongReloadAll();
 	if(tip_main)
-		y_ui_show_tip(YT("ÖØÔØÊäÈë·¨ÅäÖÃÍê³É"));
+		y_ui_show_tip(YT("\xd6\xd8\xd4\xd8\xca\xe4\xc8\xeb\xb7\xa8\xc5\xe4\xd6\xc3\xcd\xea\xb3\xc9"/*é‡è½½è¾“å…¥æ³•é…ç½®å®Œæˆ*/));
 }
 
 void YongDestroyIM(void)

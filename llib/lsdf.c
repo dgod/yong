@@ -1040,7 +1040,7 @@ L_SDF_SURFACE *l_sdf_surface_scale(const L_SDF_SURFACE *src, int w, int h, int m
 static void draw_blit(L_SDF_CONTEXT *ctx, const L_SDF_SURFACE *src,
 	int dst_x, int dst_y, int src_x, int src_y, int w, int h)
 {
-	const uint32_t *s = src->pixels + (size_t)src_y * src->stride + src_x;
+	const uint32_t *restrict s = src->pixels + (size_t)src_y * src->stride + src_x;
 	uint32_t *restrict d = ctx->pixels + (size_t)dst_y * ctx->stride + dst_x;
 	for (int y = 0; y < h; y++)
 	{

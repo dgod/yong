@@ -14,37 +14,37 @@
 static const char *bihua_key=Y_BIHUA_KEY;
 
 static const Y_BIHUA_INFO y_bihua_info[32]={
-	{"É½","252"},	//a
-	{0,0},			//b
-	{0,0},			//c
-	{"Ø¼","4"},		//d
-	{0,0},			//e
-	{0,0},			//f
-	{0,0},			//g
-	{"Ò»","1"},		//h
-	{0,0},			//i
-	{0,0},			//j
-	{"¿Ú","251"},	//k
-	{0,0},			//l
-	{"Ä¾","1234"},	//m
-	{"Ø¼","4"},		//n
-	{0,0},			//o
-	{"Ø¯","3"},		//p
-	{0,0},			//q
-	{0,0},			//r
-	{"Ø­","2"},		//s
-	{0,0},			//t
-	{"Ø­","2"},		//u
-	{"¥Õ","5"},		//v
-	{0,0},			//w
-	{0,0},			//x
-	{0,0},			//y
-	{"¥Õ","5"},		//z
-	{"ãß","441"},	//;
-	{0,0},			//'
-	{0,0},			//,
-	{0,0},			//.
-	{0,0},			//
+	{"\xc9\xbd"/*å±±*/,"252"},	//a
+	{0,0},						//b
+	{0,0},						//c
+	{"\xd8\xbc"/*ä¸¶*/,"4"},		//d
+	{0,0},						//e
+	{0,0},						//f
+	{0,0},						//g
+	{"\xd2\xbb"/*ä¸€*/,"1"},		//h
+	{0,0},						//i
+	{0,0},						//j
+	{"\xbf\xda"/*å£*/,"251"},	//k
+	{0,0},						//l
+	{"\xc4\xbe"/*æœ¨*/,"1234"},	//m
+	{"\xd8\xbc"/*ä¸¶*/,"4"},		//n
+	{0,0},						//o
+	{"\xd8\xaf"/*ä¸¿*/,"3"},		//p
+	{0,0},						//q
+	{0,0},						//r
+	{"\xd8\xad"/*ä¸¨*/,"2"},		//s
+	{0,0},						//t
+	{"\xd8\xad"/*ä¸¨*/,"2"},		//u
+	{"\xa5\xd5"/*ãƒ•*/,"5"},		//v
+	{0,0},						//w
+	{0,0},						//x
+	{0,0},						//y
+	{"\xa5\xd5"/*ãƒ•*/,"5"},		//z
+	{"\xe3\xdf"/*æ°µ*/,"441"},	//;
+	{0,0},						//'
+	{0,0},						//,
+	{0,0},						//.
+	{0,0},						//
 };
 static const Y_BIHUA_INFO *bihua_info;
 
@@ -56,9 +56,9 @@ static const Y_BIHUA_INFO *bihua_info;
 #define TRUNC_SIZE	sizeof(struct bihua_trunc)
 
 struct bihua_trunc{
-	uint16_t count;				// ÕâÒ»·ÖÇøÖĞ×Ü¹²ÓĞ¶àÉÙ×Ö
-	uint16_t group;				// Ã¿¸ö·Ö×éÓĞ¶àÉÙ¸ö×Ö
-	uint32_t offset[GROUP_MAX];	// Ã¿Ò»×éµÄÎÄ¼şÆ«ÒÆ
+	uint16_t count;				// è¿™ä¸€åˆ†åŒºä¸­æ€»å…±æœ‰å¤šå°‘å­—
+	uint16_t group;				// æ¯ä¸ªåˆ†ç»„æœ‰å¤šå°‘ä¸ªå­—
+	uint32_t offset[GROUP_MAX];	// æ¯ä¸€ç»„çš„æ–‡ä»¶åç§»
 };
 
 struct bihua_result{
@@ -202,13 +202,13 @@ static int y_bihua_set(const char *s)
 	int len=strlen(s);
 
 	struct bihua_trunc *t=trunc+s[0]-'1';
-	if(!s[1])			// µ¥±Ê»­
+	if(!s[1])			// å•ç¬”ç”»
 	{
 		res.count=t->count;
 		res.offset=t->offset[0];
 		return res.count;
 	}
-	// »ñµÃ×Ü¹²ÓĞ¶àÉÙ¸ö·Ö×é
+	// è·å¾—æ€»å…±æœ‰å¤šå°‘ä¸ªåˆ†ç»„
 	int group_max=t->count/t->group+((t->count%t->group)?1:0);
 	group[0]=0;
 	group[1]=group_max;
@@ -233,12 +233,12 @@ static int y_bihua_set(const char *s)
 		return res.count;
 	}
 	int count=0;
-	// °´·Ö×éÊıÁ¿Éú³É´ó¸ÅµÄÊıÁ¿
+	// æŒ‰åˆ†ç»„æ•°é‡ç”Ÿæˆå¤§æ¦‚çš„æ•°é‡
 	for(int i=group[0];i<group[1]-1;i++)
 	{
 		count+=t->group;
 	}
-	// È¥³ıµÚÒ»×éÖĞ²»·ûºÏÒªÇóµÄ
+	// å»é™¤ç¬¬ä¸€ç»„ä¸­ä¸ç¬¦åˆè¦æ±‚çš„
 	offset[0]=t->offset[group[0]];
 	for(int i=0;i<t->group;i++)
 	{
@@ -256,7 +256,7 @@ static int y_bihua_set(const char *s)
 			count--;
 		offset[0]=bihua_next(offset[0]);
 	}
-	// ¼ÓÉÏ×îºóÒ»×éÖĞ·ûºÏÒªÇóµÄ
+	// åŠ ä¸Šæœ€åä¸€ç»„ä¸­ç¬¦åˆè¦æ±‚çš„
 	offset[1]=(group[1]-1>group[0])?t->offset[group[1]-1]:offset[0];
 	int size=group_size(t,group[1]-1);
 	for(int i=0;i<size;i++)

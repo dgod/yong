@@ -226,58 +226,6 @@ char *l_key_file_get_string(LKeyFile *key_file,const char *group,const char *key
 	return res;
 }
 
-#if 0
-
-char *l_key_file_get_string(LKeyFile *key_file,const char *group,const char *key)
-{
-	char temp[256];
-	int i,pos,c;
-	const char *data=l_key_file_get_data(key_file,group,key);
-	if(!data)
-		return NULL;
-	for(i=pos=0;pos<250 && (c=data[i])!=0;i++)
-	{
-		if(c=='\\')
-		{
-			c=data[++i];	
-			switch(c){
-			case '\\':
-				temp[pos++]='\\';
-				break;
-			case 's':
-				temp[pos++]=' ';
-				break;
-			case 'n':
-				temp[pos++]='\n';
-				break;
-			case 'r':
-				temp[pos++]='\r';
-				break;
-			case 't':
-				temp[pos++]='\t';
-				break;
-			case '\'':
-				temp[pos++]='\'';
-				break;
-			case '\"':
-				temp[pos++]='\"';
-				break;
-			default:
-				temp[pos++]='\\';
-				temp[pos++]=c;
-				break;
-			}
-		}
-		else
-		{
-			temp[pos++]=c;
-		}		
-	}
-	temp[pos]=0;
-	return l_strdup(temp);
-}
-#endif
-
 char *l_key_file_get_string_gb(LKeyFile *key_file,const char *group,const char *key)
 {
 	char *s=l_key_file_get_string(key_file,group,key);
@@ -370,18 +318,6 @@ int l_key_file_set_data(LKeyFile *key_file,const char *group,const char *key,con
 
 int l_key_file_set_string(LKeyFile *key_file,const char *group,const char *key,const char *value)
 {
-	if(!key || !value)
-		return l_key_file_set_data(key_file,group,key,value);
-	char temp[256];
-	int ret=l_escape(value,temp,sizeof(temp),&escape_config);
-	if(ret<0)
-		return -1;
-	return l_key_file_set_data(key_file,group,key,temp);
-}
-
-#if 0
-int l_key_file_set_string(LKeyFile *key_file,const char *group,const char *key,const char *value)
-{
 	char temp[256];
 	int i,pos,c;
 
@@ -408,7 +344,6 @@ int l_key_file_set_string(LKeyFile *key_file,const char *group,const char *key,c
 		case '\r':
 			temp[pos++]='\\';temp[pos++]='\r';
 			break;		
-
 		default:
 			temp[pos++]=c;
 			break;
@@ -417,7 +352,6 @@ int l_key_file_set_string(LKeyFile *key_file,const char *group,const char *key,c
 	temp[pos]=0;
 	return l_key_file_set_data(key_file,group,key,temp);
 }
-#endif
 
 int l_key_file_set_int(LKeyFile *key_file,const char *group,const char *key,int value)
 {

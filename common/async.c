@@ -157,7 +157,16 @@ FLUSH:
 #endif
 		}
 		if(end==str->str)
+		{
+			/* no complete char at head: drop it at EOF, otherwise wait for more data
+			 * when shorter than 4 bytes, else drop the whole block to avoid a stall */
+			if(!result->data)
+				goto END;
+			if(str->len<4)
+				return;
+			l_string_erase(str,0,-1);
 			return;
+		}
 		int size=(int)(size_t)(end-str->str);
 		if(size==str->len)
 		{

@@ -1606,9 +1606,11 @@ static int ui_input_show(int show)
 
 static void ui_show_message(const char *s)
 {
+	char title[256];
 	char temp[2048*3];
-	y_im_str_encode(s,temp,0);
-	wui->win_alert(MainWin,YT("Yong输入法"),temp);
+	l_gb_to_utf8(YT("Yong\xca\xe4\xc8\xeb\xb7\xa8"/*输入法*/),title,sizeof(title));
+	l_gb_to_utf8(s,temp,sizeof(temp));
+	wui->win_alert(MainWin,title,temp);
 }
 
 static void show_system_info(void)

@@ -35,7 +35,7 @@ static bool tool_switch_im(int i)
 		char *name=y_im_get_im_name(im.Index);
 		if(name)
 		{
-			y_ui_show_tip(YT("切换到：%s"),name);
+			y_ui_show_tip(YT("\xc7\xd0\xbb\xbb\xb5\xbd\xa3\xba%s"/*鍒囨崲鍒帮細%s*/),name);
 			l_free(name);
 		}
 	}
@@ -64,7 +64,7 @@ static void tool_show_capslock_next(void *param)
 		return;
 	if(prev!=state)
 		return;
-	y_ui_show_tip(YT("切换到：%s"),YT(state?"大写":"小写"));
+	y_ui_show_tip(YT("\xc7\xd0\xbb\xbb\xb5\xbd\xa3\xba%s"/*鍒囨崲鍒帮細%s*/),YT(state?"\xb4\xf3\xd0\xb4"/*澶у啓*/:"\xd0\xa1\xd0\xb4"/*灏忓啓*/));
 }
 
 static bool tool_show_capslock(void)

@@ -494,17 +494,19 @@ int l_int_to_str(int64_t n,const char *format,int flags,char *out)
 	{
 		return sprintf(out,format?format:"%"PRId64,n);
 	}
-	const char *ch0=flags&L_INT2STR_ZERO0?"©–":"Áã";
+	const char *ch0=flags&L_INT2STR_ZERO0?"\xa9\x96"/*ã€‡*/:"\xc1\xe3"/*é›¶*/;
 	const char *ch=flags&L_INT2STR_BIG?
-			(flags&L_INT2STR_TRAD?"Ò¼ÙE…¢ËÁÎéê‘Æâ°Æ¾Á":"Ò¼·¡ÈşËÁÎéÂ½Æâ°Æ¾Á"):
-			"Ò»¶şÈıËÄÎåÁùÆß°Ë¾Å";
+			(flags&L_INT2STR_TRAD?
+			 "\xd2\xbc\xd9\x45\x85\xa2\xcb\xc1\xce\xe9\xea\x91\xc6\xe2\xb0\xc6\xbe\xc1"/*å£¹è²³åƒè‚†ä¼é™¸æŸ’æŒç–*/:
+			 "\xd2\xbc\xb7\xa1\xc8\xfe\xcb\xc1\xce\xe9\xc2\xbd\xc6\xe2\xb0\xc6\xbe\xc1"/*å£¹è´°åè‚†ä¼é™†æŸ’æŒç–*/):
+			"\xd2\xbb\xb6\xfe\xc8\xfd\xcb\xc4\xce\xe5\xc1\xf9\xc6\xdf\xb0\xcb\xbe\xc5"/*ä¸€äºŒä¸‰å››äº”å…­ä¸ƒå…«ä¹*/;
 	const char *dw=NULL;
 	if((flags&L_INT2STR_INDIRECT)!=0)
 	{
 		if((flags&L_INT2STR_BIG)!=0)
-			dw=flags&L_INT2STR_TRAD?"Ê°°ÛÇªÈfƒ|":"Ê°°ÛÇªÍòÒÚ";
+			dw=flags&L_INT2STR_TRAD?"\xca\xb0\xb0\xdb\xc7\xaa\xc8\x66\x83\x7c"/*æ‹¾ä½°ä»Ÿè¬å„„*/:"\xca\xb0\xb0\xdb\xc7\xaa\xcd\xf2\xd2\xda"/*æ‹¾ä½°ä»Ÿä¸‡äº¿*/;
 		else
-			dw=flags&L_INT2STR_TRAD?"Ê®°ÙÇ§Èfƒ|":"Ê®°ÙÇ§ÍòÒÚ";
+			dw=flags&L_INT2STR_TRAD?"\xca\xae\xb0\xd9\xc7\xa7\xc8\x66\x83\x7c"/*åç™¾åƒè¬å„„*/:"\xca\xae\xb0\xd9\xc7\xa7\xcd\xf2\xd2\xda"/*åç™¾åƒä¸‡äº¿*/;
 	}
 	int pos=0;
 	bool is_utf8=(flags&L_INT2STR_UTF8)!=0;
@@ -531,10 +533,10 @@ int l_int_to_str(int64_t n,const char *format,int flags,char *out)
 	}
 	else
 	{
-		int strip10=!(flags&L_INT2STR_KEEP10) && n<20 && n>=10;	// ÊÇ·ñºöÂÔÊ®Ç°ÃæµÄÒ»
-		int have_value=0;			// Ö®Ç°ÊÇ·ñÓĞÖµ
-		int prev_value=0;			// ÉÏÒ»Î»ÊÇ·ñÓĞÖµ
-		// ÒÚ
+		int strip10=!(flags&L_INT2STR_KEEP10) && n<20 && n>=10;	// æ˜¯å¦å¿½ç•¥åå‰é¢çš„ä¸€
+		int have_value=0;			// ä¹‹å‰æ˜¯å¦æœ‰å€¼
+		int prev_value=0;			// ä¸Šä¸€ä½æ˜¯å¦æœ‰å€¼
+		// äº¿
 		if(n/100000000)
 		{
 			pos+=l_int_to_str(n/100000000,format,flags|L_INT2STR_NEST,p+pos);
@@ -550,7 +552,7 @@ int l_int_to_str(int64_t n,const char *format,int flags,char *out)
 			p[pos++]=ch0[1];
 			have_value=0;
 		}
-		// Íò
+		// ä¸‡
 		if(n/10000)
 		{
 			pos+=l_int_to_str(n/10000,format,flags|L_INT2STR_NEST,p+pos);
@@ -570,7 +572,7 @@ int l_int_to_str(int64_t n,const char *format,int flags,char *out)
 			p[pos++]=ch0[1];
 			have_value=0;
 		}
-		// Ç§
+		// åƒ
 		if(n/1000)
 		{
 			pos+=l_int_to_str(n/1000,format,flags|L_INT2STR_NEST,p+pos);
@@ -590,7 +592,7 @@ int l_int_to_str(int64_t n,const char *format,int flags,char *out)
 			p[pos++]=ch0[1];
 			have_value=0;
 		}
-		// °Ù
+		// ç™¾
 		if(n/100)
 		{
 			pos+=l_int_to_str(n/100,format,flags|L_INT2STR_NEST,p+pos);
@@ -610,7 +612,7 @@ int l_int_to_str(int64_t n,const char *format,int flags,char *out)
 			p[pos++]=ch0[1];
 			have_value=0;
 		}
-		// Ê®
+		// å
 		if(n/10)
 		{
 			if(n/10!=1 || !strip10)

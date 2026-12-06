@@ -947,7 +947,7 @@ int y_mb_zi_has_code(struct y_mb *mb,const char *zi,const char *code)
 }
 
 
-/* Èç¹ûÉè¶¨ÁË×é´ÊÂë£¬ÄÇÃ´¾ÍÖ»ÓĞ×é´ÊÂë²ÅÊÇºÃµÄ±àÂë */
+/* å¦‚æœè®¾å®šäº†ç»„è¯ç ï¼Œé‚£ä¹ˆå°±åªæœ‰ç»„è¯ç æ‰æ˜¯å¥½çš„ç¼–ç  */
 int y_mb_is_good_code(struct y_mb *mb,const char *code,int clen,const char *s)
 {
 	char key[Y_MB_KEY_SIZE+1];
@@ -1584,7 +1584,7 @@ static inline struct y_mb_ci *mb_add_one_ci(
 					if(c) mb_ci_free(c);
 					if(i==pos)
 					{
-						/* ´ÊÒÑ¾­ÔÚÕı³£Î»ÖÃ£¬²»ĞèÒªÓÃ»§´Ê¿âµ÷Õû */
+						/* è¯å·²ç»åœ¨æ­£å¸¸ä½ç½®ï¼Œä¸éœ€è¦ç”¨æˆ·è¯åº“è°ƒæ•´ */
 						return n;
 					}
 					p->next=n->next;
@@ -2215,7 +2215,7 @@ int y_mb_del_phrase(struct y_mb *mb,const char * code,const char *phrase)
 		if(c->dic==Y_MB_DIC_MAIN)
 			mb_add_zi(mb,code,strlen(code),phrase,strlen(phrase),-1);
 	}
-	// ÓÃ»§ÒÆ¶¯¹ıµÄÖ÷´Ê¿â´Ê¿ÉÄÜÉ¾²»µô£¬±ê¼ÇÎªdel¼´¿É
+	// ç”¨æˆ·ç§»åŠ¨è¿‡çš„ä¸»è¯åº“è¯å¯èƒ½åˆ ä¸æ‰ï¼Œæ ‡è®°ä¸ºdelå³å¯
 	c->del=1;
 	index->ci_count--;
 	mb->dirty++;
@@ -2286,10 +2286,10 @@ static void mb_mark_simple(struct y_mb *mb)
 	struct y_mb_index *index;
 	struct y_mb_zi *z;
 	
-	/* Ö»¿¼ÂÇ¼òÂë´¦ÀíºÍÈ«Âë²»ÖØ¸´ÏÔÊ¾µÄÇé¿ö */
+	/* åªè€ƒè™‘ç®€ç å¤„ç†å’Œå…¨ç ä¸é‡å¤æ˜¾ç¤ºçš„æƒ…å†µ */
 	if(!mb->simple && !mb->compact)
 		return;
-	/* Ö»¿¼ÂÇµ¥×ÖµÄÇé¿ö */
+	/* åªè€ƒè™‘å•å­—çš„æƒ…å†µ */
 	if(!mb->zi)
 		return;
 
@@ -2298,34 +2298,34 @@ static void mb_mark_simple(struct y_mb *mb)
 		for(struct y_mb_item *it=L_CPTR(index->item);it;it=L_CPTR(it->next))
 		{
 			char *cur=0;
-			int len=0;		/* ²»ÓÃ³õÊ¼»¯£¬µ«ÊÇgccÓĞÒ»¸ö´íÎóµÄÎ´³õÊ¼»¯¾¯¸æ */
+			int len=0;		/* ä¸ç”¨åˆå§‹åŒ–ï¼Œä½†æ˜¯gccæœ‰ä¸€ä¸ªé”™è¯¯çš„æœªåˆå§‹åŒ–è­¦å‘Š */
 			struct y_mb_ci *first=NULL,*prev=NULL;
 			for(struct y_mb_ci *c=L_CPTR(it->phrase);c;prev=c,c=L_CPTR(c->next))
 			{
-				if(c->del)				/* ÒÑ±»É¾³ı */
+				if(c->del)				/* å·²è¢«åˆ é™¤ */
 					continue;
-				if(!first)				/* µÃµ½µÚÒ»¸ö´Ê×é */
+				if(!first)				/* å¾—åˆ°ç¬¬ä¸€ä¸ªè¯ç»„ */
 					first=c;
-				if(!c->zi)				/* Ìø¹ı²»ÊÇ×ÖµÄ */
+				if(!c->zi)				/* è·³è¿‡ä¸æ˜¯å­—çš„ */
 					continue;
 				if(!cur)
 				{
-					/* »ñµÃµ±Ç°ÏµÁĞ´Ê×éµÄ±àÂë */
+					/* è·å¾—å½“å‰ç³»åˆ—è¯ç»„çš„ç¼–ç  */
 					cur=mb_key_conv2_r(mb,index->index,it->code,&len);
-					if(len==1) break; /* ²»¿¼ÂÇÒ»¼ò */
+					if(len==1) break; /* ä¸è€ƒè™‘ä¸€ç®€ */
 				}
-				/* ²éÕÒ×Ö¶ÔÓ¦µÄĞÅÏ¢ */
+				/* æŸ¥æ‰¾å­—å¯¹åº”çš„ä¿¡æ¯ */
 				z=mb_find_zi(mb,(const char*)&c->data);
-				if(!z)		/* ÕÒ²»µ½Ïà¹ØĞÅÏ¢ */
+				if(!z)		/* æ‰¾ä¸åˆ°ç›¸å…³ä¿¡æ¯ */
 					continue;
 				if(mb->simple==2 &&	c==L_CPTR(it->phrase) && !c->next)
 				{
-					/* ÎŞÖØÂë£¬¶Ô¡°ÖØÂëÊ±Òş²Ø¼òÂë¡±¹¦ÄÜÀ´Ëµ²»ĞèÒª´¦Àí */
+					/* æ— é‡ç ï¼Œå¯¹â€œé‡ç æ—¶éšè—ç®€ç â€åŠŸèƒ½æ¥è¯´ä¸éœ€è¦å¤„ç† */
 					continue;
 				}
 				else if(mb->simple==1 || mb->simple==2)
 				{
-					/* ¶Ô¡°ÖØÂëÊ±Òş²Ø¼òÂë¡±ºÍ¡°³ö¼ò²»³öÈ«¡°¹¦ÄÜ£¬±ê¼Ç¼òÂë */
+					/* å¯¹â€œé‡ç æ—¶éšè—ç®€ç â€å’Œâ€œå‡ºç®€ä¸å‡ºå…¨â€œåŠŸèƒ½ï¼Œæ ‡è®°ç®€ç  */
 					if(c->dic!=Y_MB_DIC_ASSIST && mb_zi_has_simple(z,len))
 					{
 						c->simp=1;
@@ -2366,19 +2366,19 @@ static void mb_mark_simple(struct y_mb *mb)
 			for(struct y_mb_ci *c=L_CPTR(it->phrase);c;c=L_CPTR(c->next))
 			{
 				struct y_mb_code *p;
-				if(c->del)				/* ÒÑ±»É¾³ı */
+				if(c->del)				/* å·²è¢«åˆ é™¤ */
 					continue;
-				if(!c->zi)				/* Ìø¹ı²»ÊÇ×ÖµÄ */
+				if(!c->zi)				/* è·³è¿‡ä¸æ˜¯å­—çš„ */
 					continue;
 				if(!cur)
 				{
-					/* »ñµÃµ±Ç°ÏµÁĞ´Ê×éµÄ±àÂë */
+					/* è·å¾—å½“å‰ç³»åˆ—è¯ç»„çš„ç¼–ç  */
 					cur=mb_key_conv2_r(mb,index->index,it->code,&len);
-					if(len==1) break; /* ²»¿¼ÂÇÒ»¼ò */
+					if(len==1) break; /* ä¸è€ƒè™‘ä¸€ç®€ */
 				}
-				/* ²éÕÒ×Ö¶ÔÓ¦µÄĞÅÏ¢ */
+				/* æŸ¥æ‰¾å­—å¯¹åº”çš„ä¿¡æ¯ */
 				z=mb_find_zi(mb,(const char*)&c->data);
-				if(!z)		/* ÕÒ²»µ½Ïà¹ØĞÅÏ¢ */
+				if(!z)		/* æ‰¾ä¸åˆ°ç›¸å…³ä¿¡æ¯ */
 					continue;
 				for(p=L_CPTR(z->code);p;p=L_CPTR(p->next))
 				{
@@ -2387,13 +2387,13 @@ static void mb_mark_simple(struct y_mb *mb)
 					if(p->len>=len) continue;
 					for(i=0;i<p->len;i++)
 					{
-						/* ÔÚ·¢ÏÖ±àÂë²»Æ¥ÅäÊ±Ìø³öÑ­»· */
+						/* åœ¨å‘ç°ç¼–ç ä¸åŒ¹é…æ—¶è·³å‡ºå¾ªç¯ */
 						if(cur[i]!=y_mb_code_n_key(mb,p,i))
 							break;
 					}
 					if(i==p->len)
 					{
-						/* ÓĞ¸ü³¤µÄ±àÂë£¬±íÃ÷ÕâÊÇÒ»¸ö¼òÂë */
+						/* æœ‰æ›´é•¿çš„ç¼–ç ï¼Œè¡¨æ˜è¿™æ˜¯ä¸€ä¸ªç®€ç  */
 						c->simp=1;
 						break;
 					}
@@ -3667,7 +3667,7 @@ int y_mb_load_fuzzy(struct y_mb *mb,const char *fuzzy)
 	FUZZY_TABLE *ft;
 	if(mb->encode!=0 || mb->nsort)
 		return -1;
-	// ¼ÓÔØÄ£ºı±àÂë±í
+	// åŠ è½½æ¨¡ç³Šç¼–ç è¡¨
 	ft=fuzzy_table_load(fuzzy,mb);
 	if(!ft)
 		return -1;
@@ -3903,7 +3903,7 @@ int y_mb_has_next(struct y_mb *mb,int dext)
 	{
 		/**
 		 * TODO:
-		 * ÏÖÔÚÖ»ÔÚºòÑ¡Ïî¸öÊıÎª1Ê±£¬ÅĞ¶ÏÊÇ·ñÓĞºóĞø±àÂë
+		 * ç°åœ¨åªåœ¨å€™é€‰é¡¹ä¸ªæ•°ä¸º1æ—¶ï¼Œåˆ¤æ–­æ˜¯å¦æœ‰åç»­ç¼–ç 
 		 */
 		if(mb->ctx.result_count==1)
 		{
@@ -3920,8 +3920,8 @@ int y_mb_has_next(struct y_mb *mb,int dext)
 	{
 		/**
 		 * TODO:
-		 * ÔÚÂë³¤ÎªÒ»Ê±£¬Ã»ÓĞ¿¼ÂÇµ½³ö¼ò²»³öÈ«£¬µ¥×ÖÄ£Ê½£¬ÓĞ±»É¾³ı×Ö´Ê´æÔÚµÈÇé¿ö 
-		 * ¿¼ÂÇµ½Êµ¼ÊÊ¹ÓÃÖĞ²»Ì«¿ÉÄÜÔÚÒ»¼ò´¦³öÎÊÌâ£¬Ôİ²»´¦Àí
+		 * åœ¨ç é•¿ä¸ºä¸€æ—¶ï¼Œæ²¡æœ‰è€ƒè™‘åˆ°å‡ºç®€ä¸å‡ºå…¨ï¼Œå•å­—æ¨¡å¼ï¼Œæœ‰è¢«åˆ é™¤å­—è¯å­˜åœ¨ç­‰æƒ…å†µ 
+		 * è€ƒè™‘åˆ°å®é™…ä½¿ç”¨ä¸­ä¸å¤ªå¯èƒ½åœ¨ä¸€ç®€å¤„å‡ºé—®é¢˜ï¼Œæš‚ä¸å¤„ç†
 		 */
 		struct y_mb_index *index;
 		index=mb->ctx.result_index;
@@ -3945,7 +3945,7 @@ int y_mb_has_next(struct y_mb *mb,int dext)
 			struct y_mb_ci *c=L_CPTR(p->phrase);
 			while(c)
 			{
-				// µ¥×Ö³ö¼ò²»³öÈ«Ê±£¬ºöÂÔÕâĞ©ÓĞ¼òÂëµÄ×Ö
+				// å•å­—å‡ºç®€ä¸å‡ºå…¨æ—¶ï¼Œå¿½ç•¥è¿™äº›æœ‰ç®€ç çš„å­—
 				if(c->zi && mb->simple && c->simp)
 				{
 					c=L_CPTR(c->next);
@@ -4043,7 +4043,7 @@ static bool mb_match_quanpin(struct y_mb *mb,struct y_mb_ci *c,PY_MATCH_TEMP *ar
 	if(c->zi)
 	{
 		uint32_t hz=l_gb_to_char(c->data);
-		if(hz==0x83bf || hz==0xad99) // ƒ¿­™
+		if(hz==0x83bf || hz==0xad99) // å…›ç“©
 			return true;
 		return false;
 	}
@@ -4062,7 +4062,7 @@ static bool mb_match_shuangpin(struct y_mb *mb,struct y_mb_ci *c,PY_MATCH_TEMP *
 	if(c->zi)
 	{
 		uint32_t hz=l_gb_to_char(c->data);
-		if(hz==0x83bf || hz==0xad99) // ƒ¿­™
+		if(hz==0x83bf || hz==0xad99) // å…›ç“©
 			return true;
 		return false;
 	}
@@ -4664,7 +4664,7 @@ int y_mb_set(struct y_mb *mb,const char *s,int len,int filter)
 	}
 	else
 	{
-		// ½ö½öÔÚcount>0µÄÊ±ºòĞŞ¸Äctx£¬Ê¹¿ÕÂë±£ÁôÉÏÒ»¸ö×´Ì¬×´Ì¬
+		// ä»…ä»…åœ¨count>0çš„æ—¶å€™ä¿®æ”¹ctxï¼Œä½¿ç©ºç ä¿ç•™ä¸Šä¸€ä¸ªçŠ¶æ€çŠ¶æ€
 		//ctx->result_count=0;
 		//ctx->result_count_zi=0;
 	}
@@ -4867,15 +4867,15 @@ int y_mb_get(struct y_mb *mb,int at,int num,
 				ctx->result_current.at=skip+got;
 				for(c=L_CPTR(p->phrase);c;c=L_CPTR(c->next))
 				{
-					/* ±ê¼ÇÎªÉ¾³ıµÄ */
+					/* æ ‡è®°ä¸ºåˆ é™¤çš„ */
 					if(c->del) continue;
-					/* À©Õ¹×Ö·û¼¯µÄ×Ö±»¹ıÂË */
+					/* æ‰©å±•å­—ç¬¦é›†çš„å­—è¢«è¿‡æ»¤ */
 					if(filter && c->zi && c->ext) continue;
-					/* Ö»Òªµ¥×Öµ«È´²»ÊÇµ¥×Ö */
+					/* åªè¦å•å­—ä½†å´ä¸æ˜¯å•å­— */
 					if(filter_zi && !c->zi && !(ctx->result_filter_ci_ext && c->ext)) continue;
-					/* ³ö¼ò²»³öÈ«Åöµ½ÁËÓĞ¼òÂëµÄµ¥×Ö */
+					/* å‡ºç®€ä¸å‡ºå…¨ç¢°åˆ°äº†æœ‰ç®€ç çš„å•å­— */
 					if(c->zi && mb->simple && c->simp) continue;
-					/* Ö»Òª·Ç³£ÓÃºº×Ö£¬¶øµ±Ç°·Ç×Ö»òÕßÊÇ³£ÓÃºº×Ö */
+					/* åªè¦éå¸¸ç”¨æ±‰å­—ï¼Œè€Œå½“å‰éå­—æˆ–è€…æ˜¯å¸¸ç”¨æ±‰å­— */
 					if(filter_ext && c->zi && !c->ext) continue;
 					if(extern_match && !extern_match(mb,c,&match_arg)) continue;
 					if(ctx->result_compact==0)
@@ -4884,11 +4884,11 @@ int y_mb_get(struct y_mb *mb,int at,int num,
 						if(!c->zi && (mb->compact==1 || mb->compact==2) && clen>len+mb->compact-1) continue;
 						if(mb->compact==3 && clen>len+1) continue;
 					}
-					/* Ìø¹ı²»ĞèÒªÈ¡µÄ²¿·Ö */
+					/* è·³è¿‡ä¸éœ€è¦å–çš„éƒ¨åˆ† */
 					if(skip<at)
 					{
 						skip++;
-						/* ÔÚÒ»¼òµÄÊ±ºò£¬Ã¿Ò»¸ö·ÇÍêÈ«Æ¥ÅäµÄ±àÂëÖ»ĞèÒªÒ»¸ö */
+						/* åœ¨ä¸€ç®€çš„æ—¶å€™ï¼Œæ¯ä¸€ä¸ªéå®Œå…¨åŒ¹é…çš„ç¼–ç åªéœ€è¦ä¸€ä¸ª */
 						if(mb->compact && len==1 && clen!=1) break;
 						continue;
 					}
@@ -4922,7 +4922,7 @@ int y_mb_get(struct y_mb *mb,int at,int num,
 	return 0;
 }
 
-/* ÏÖÔÚÖ»¿¼ÂÇÆ´ÒôÊäÈë·¨µÄµ¥×ÖÇé¿ö */
+/* ç°åœ¨åªè€ƒè™‘æ‹¼éŸ³è¾“å…¥æ³•çš„å•å­—æƒ…å†µ */
 int y_mb_in_result(struct y_mb *mb,struct y_mb_ci *c)
 {
 	struct y_mb_context *ctx=&mb->ctx;
@@ -5099,7 +5099,7 @@ int y_mb_get_assoc(struct y_mb *mb,const char *src,int slen,int dlen,CSET_GROUP_
 						n++;
 						struct _l_item item;
 						item.c=c;
-						item.f=-c->len*10-n; /* ´Ê³¤¶ÌµÄÓÅÏÈ£¬´ÊĞòÔÚÇ°µÄÓÅÏÈ */
+						item.f=-c->len*10-n; /* è¯é•¿çŸ­çš„ä¼˜å…ˆï¼Œè¯åºåœ¨å‰çš„ä¼˜å…ˆ */
 						if(array->len<max || item.f>f_low)
 						{
 							l_array_insert_sorted(array,&item,(LCmpFunc)_l_item_cmpar);

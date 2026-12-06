@@ -2302,7 +2302,7 @@ int py2_conv_from_sp(const char *in,char *out,int split)
 			i++;
 			if(in[i-1]=='a' || in[i-1]=='e' || in[i-1]=='o')
 			{
-				// ÒÔÕâ¸öĞÎÊ½±íÊ¾Ë«Æ´ÖĞµ¥¸ö³öÏÖµÄaeo£¬ÏÖÔÚÄÜÅĞ¶Ï¾äÎ²³öÏÖµÄ
+				// ä»¥è¿™ä¸ªå½¢å¼è¡¨ç¤ºåŒæ‹¼ä¸­å•ä¸ªå‡ºç°çš„aeoï¼Œç°åœ¨èƒ½åˆ¤æ–­å¥å°¾å‡ºç°çš„
 				out[pos++]=split;
 			}
 			else if(in[i]!=0 && split)
@@ -2331,7 +2331,7 @@ bool py2_quanpin_maybe_jp(const py_item_t *token,int count)
 	return false;
 }
 
-// ÊäÈëË«Æ´£¬posÎª¶ÔÓ¦´ø·Ö¸î·ûÈ«Æ´ÖĞµÄÎ»ÖÃ£¬µÃµ½ÔÚË«Æ´ÖĞµÄÎ»ÖÃ
+// è¾“å…¥åŒæ‹¼ï¼Œposä¸ºå¯¹åº”å¸¦åˆ†å‰²ç¬¦å…¨æ‹¼ä¸­çš„ä½ç½®ï¼Œå¾—åˆ°åœ¨åŒæ‹¼ä¸­çš„ä½ç½®
 int py2_pos_of_sp(const char *in,int pos)
 {
 	py_item_t token[PY_MAX_TOKEN];
@@ -2357,7 +2357,7 @@ int py2_pos_of_sp(const char *in,int pos)
 			const py_qp_t *p=py2_get_item(val);
 			step=p->len==p->yun?1:2;
 			pos-=p->len;
-			if(pos>0) pos--; // ÍêÕûµÄÒô½ÚºóÃæÈç¹û»¹ÓĞÒô½Ú£¬Ôò±ØÈ»»áÓĞ·Ö¸î·û
+			if(pos>0) pos--; // å®Œæ•´çš„éŸ³èŠ‚åé¢å¦‚æœè¿˜æœ‰éŸ³èŠ‚ï¼Œåˆ™å¿…ç„¶ä¼šæœ‰åˆ†å‰²ç¬¦
 		}
 		res+=step;
 	}
@@ -2457,7 +2457,7 @@ bool py2_is_valid_sp(const char *input)
 	return true;
 }
 
-/* ³ıÁË×îºóÒ»ÏîÊÇµ¥¸ö×ÖÄ¸Íâ£¬ÆäËûÊÇÍêÕûµÄË«Æ´£¬Ôò·µ»Øtrue */
+/* é™¤äº†æœ€åä¸€é¡¹æ˜¯å•ä¸ªå­—æ¯å¤–ï¼Œå…¶ä»–æ˜¯å®Œæ•´çš„åŒæ‹¼ï¼Œåˆ™è¿”å›true */
 bool py2_sp_unlikely_jp(const char *input)
 {
 	int len=strlen(input);
@@ -2520,21 +2520,21 @@ int py2_conv_to_sp2(const char *s,const char *zi,char *out,uint32_t (*first_code
 		{
 			break;
 		}
-		if(count==1)			// ²»ĞèÒªÑ¡Ôñ
+		if(count==1)			// ä¸éœ€è¦é€‰æ‹©
 		{
 			it=py2_get_item(py[0]);
 			if(!it->code[it->yun])
 				return -1;
 			sp=qp_sp_map[py[0]];
 		}
-		else if(!zi || hz<0x80)		// Ã»ÓĞ¸ü¶àĞÅÏ¢£¬¼òµ¥×î³¤Æ¥Åä
+		else if(!zi || hz<0x80)		// æ²¡æœ‰æ›´å¤šä¿¡æ¯ï¼Œç®€å•æœ€é•¿åŒ¹é…
 		{
 			it=py2_get_item(py[count-1]);
 			if(!it->code[it->yun])
 				return -2;
 			sp=qp_sp_map[py[count-1]];
 		}
-		else if(count==2 && py2_is_jp(py[0]))	// Ö»ÓĞÒ»¸öÑ¡Ïî
+		else if(count==2 && py2_is_jp(py[0]))	// åªæœ‰ä¸€ä¸ªé€‰é¡¹
 		{
 			it=py2_get_item(py[count-1]);
 			if(!it->code[it->yun])
@@ -2544,7 +2544,7 @@ int py2_conv_to_sp2(const char *s,const char *zi,char *out,uint32_t (*first_code
 		else
 		{
 			uint32_t code=first_code(hz,arg);
-			if(code)			// ÀûÓÃÏÂÒ»¸ö×ÖµÄ±àÂëĞÅÏ¢
+			if(code)			// åˆ©ç”¨ä¸‹ä¸€ä¸ªå­—çš„ç¼–ç ä¿¡æ¯
 			{
 				int index=count;
 				while(--index>=0)
@@ -2570,7 +2570,7 @@ int py2_conv_to_sp2(const char *s,const char *zi,char *out,uint32_t (*first_code
 				}
 				return -4;
 			}
-			else 				// ×î³¤Æ¥Åä
+			else 				// æœ€é•¿åŒ¹é…
 			{
 				int index=count;
 				while(--index>=0)
@@ -2597,7 +2597,7 @@ int py2_conv_to_sp2(const char *s,const char *zi,char *out,uint32_t (*first_code
 		s+=it->len;
 		if(!sp[0])
 			return -6;
-		/* ÕâÀï¼ÙÉè²»³öÏÖ¼òÆ´µÄÇé¿ö */
+		/* è¿™é‡Œå‡è®¾ä¸å‡ºç°ç®€æ‹¼çš„æƒ…å†µ */
 		*out++=sp[0];
 		*out++=sp[1];
 		if(s[0]<=0x20)

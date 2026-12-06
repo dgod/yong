@@ -6,23 +6,23 @@
 
 enum{
 	FUZZY_DEFAULT,
-	FUZZY_FORCE,			// Ä¿±ê²»´æÔÚÊ±£¬ÊÇ·ñÇ¿ÖÆÌí¼Ó
+	FUZZY_FORCE,			// ç›®æ ‡ä¸å­˜åœ¨æ—¶ï¼Œæ˜¯å¦å¼ºåˆ¶æ·»åŠ 
 };
 
 #define FUZZY_TO_MAX		4
 
 typedef struct{
-	char code[8];				// Ä¿±ê±àÂë
+	char code[8];				// ç›®æ ‡ç¼–ç 
 	uint8_t len;
 	bool valid;
 }FUZZY_TO;
 
 typedef struct{
 	void *next;
-	char from[8];				// ÒªÄ£ºıµÄ±àÂë
-	FUZZY_TO to[FUZZY_TO_MAX];	// Ä£ºıÄ¿±ê
-	void *begin;				// ÒªÄ£ºıµÄ×ÖÁĞ±íµÄ¿ªÊ¼
-	void *end;					// ÒªÄ£ºıµÄ×ÖÁĞ±íµÄ½áÊø
+	char from[8];				// è¦æ¨¡ç³Šçš„ç¼–ç 
+	FUZZY_TO to[FUZZY_TO_MAX];	// æ¨¡ç³Šç›®æ ‡
+	void *begin;				// è¦æ¨¡ç³Šçš„å­—åˆ—è¡¨çš„å¼€å§‹
+	void *end;					// è¦æ¨¡ç³Šçš„å­—åˆ—è¡¨çš„ç»“æŸ
 }FUZZY_ITEM;
 
 typedef LHashTable FUZZY_TABLE;

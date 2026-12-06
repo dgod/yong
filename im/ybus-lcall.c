@@ -525,7 +525,7 @@ static int xim_preedit_draw(CONN_ID conn_id,CLIENT_ID client_id,const char *s)
 
 static void xim_send_string(CONN_ID conn_id,CLIENT_ID client_id,const char *s,int flags)
 {
-	char out[512];
+	char out[1024];
 	y_im_str_encode(s,out,flags);
 	l_call_conn_call((LCallConn*)conn_id,"commit",0,"is",(int)client_id,out);
 }

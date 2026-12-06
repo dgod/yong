@@ -71,7 +71,6 @@ function run(target){
 		env("CFLAGS+=-Os");
 	}
 	if($('CC').includes('clang')){
-		env('CFLAGS+=-Wno-invalid-source-encoding');
 
 	}
 	var OBJS=wildcard(SRCS,function(input){

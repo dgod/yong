@@ -946,29 +946,29 @@ int xim_ybus_preedit_draw(const char *s,int len)
 static void upload_clipboard_cb(int code)
 {
 	if(code==0)
-		y_ui_show_tip(YT("上传成功"));
+		y_ui_show_tip(YT("\xc9\xcf\xb4\xab\xb3\xc9\xb9\xa6"/*涓婁紶鎴愬姛*/));
 	else
-		y_ui_show_tip(YT("上传失败"));
+		y_ui_show_tip(YT("\xc9\xcf\xb4\xab\xca\xa7\xb0\xdc"/*涓婁紶澶辫触*/));
 }
 
 static void download_clipboard_cb(LProcessBuffer *result)
 {
 	if(!result->str || result->status!=0)
 	{
-		y_ui_show_tip(YT("下载失败"));
+		y_ui_show_tip(YT("\xcf\xc2\xd4\xd8\xca\xa7\xb0\xdc"/*涓嬭浇澶辫触*/));
 		return;
 	}
 	else
 	{
 		if(!y_ui.set_select)
 		{
-			y_ui_show_tip("当前接口不支持剪贴板");
+			// y_ui_show_tip("\xb5\xb1\xc7\xb0\xbd\xd3\xbf\xda\xb2\xbb\xd6\xa7\xb3\xd6\xbc\xf4\xcc\xf9\xb0\xe5"/*褰撳墠鎺ュ彛涓嶆敮鎸佸壀璐存澘*/);
 			return;
 		}
 		else
 		{
 			y_ui.set_select(result->str);
-			y_ui_show_tip(YT("下载成功"));
+			y_ui_show_tip(YT("\xcf\xc2\xd4\xd8\xb3\xc9\xb9\xa6"/*涓嬭浇鎴愬姛*/));
 		}
 	}
 	l_buffer_free((LBuffer*)result);

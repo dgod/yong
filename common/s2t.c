@@ -278,7 +278,7 @@ int s2t_select(const char *s)
 	eim->CandWordCount=i;
 	eim->CurCandPage=0;
 	eim->CandPageCount=1;
-	strcpy(eim->StringGet,s2t_open==1?"¼ò×ª·±£º":"·±×ª¼ò£º");
+	strcpy(eim->StringGet,s2t_open==1?"\xbc\xf2\xd7\xaa\xb7\xb1\xa3\xba"/*ç®€è½¬ç¹ï¼š*/:"\xb7\xb1\xd7\xaa\xbc\xf2\xa3\xba"/*ç¹è½¬ç®€ï¼š*/);
 	y_im_str_encode(eim->StringGet,im.StringGet,0);
 	l_char_to_gb0(code,eim->CodeInput);
 	eim->CodeLen=strlen(eim->CodeInput);

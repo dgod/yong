@@ -68,25 +68,88 @@ void y_xim_update_config(void)
 		xim.update_config();
 }
 
+#define SEND_STREAM_UNITS	240	/* å•æ¬¡æäº¤çš„ UTF-16 å•å…ƒæ•°ï¼Œéœ€ä¿è¯ä¸è¶…è¿‡ä¸€æ§½(256) */
+#define SEND_STREAM_DELAY	15	/* ä¸¤æ¬¡æäº¤ä¹‹é—´çš„é—´éš”(ms) */
+
+static LString *stream_pending;
+static bool stream_sending;
+
+/* è¿”å›ä¸€æ®µçš„å­—èŠ‚é•¿åº¦ï¼šä¸æ‹†åˆ†å­—ç¬¦ï¼ŒUTF-16 å•å…ƒæ•°ä¸è¶…è¿‡ SEND_STREAM_UNITS */
+static int send_stream_chunk(const char *s,int len)
+{
+	const uint8_t *p=(const uint8_t*)s;
+	const uint8_t *end=p+len;
+	int units=0;
+
+	while(p<end)
+	{
+		const uint8_t *next=(const uint8_t*)l_gb_next_char(p);
+		int u;
+		if(!next || next>end)
+			break;
+		u=(next-p)>=4?2:1;
+		if(units+u>SEND_STREAM_UNITS)
+			break;
+		units+=u;
+		p=next;
+	}
+	return (int)(p-(const uint8_t*)s);
+}
+
+static void send_stream_next(void *unused)
+{
+	char temp[SEND_STREAM_UNITS*4+1];
+
+	while(stream_pending && stream_pending->len>0)
+	{
+		int size=send_stream_chunk(stream_pending->str,stream_pending->len);
+		if(size<=0)
+			break;
+		l_strncpy(temp,stream_pending->str,size);
+		l_string_erase(stream_pending,0,size);
+		int left=stream_pending->len;
+		xim.send_string(temp,DONT_ESCAPE);
+		if(left<=0)
+			break;
+		if(0==y_ui_timer_add(SEND_STREAM_DELAY,send_stream_next,NULL))
+			return;
+		break;
+	}
+	if(stream_pending)
+	{
+		l_string_free(stream_pending);
+		stream_pending=NULL;
+	}
+	stream_sending=false;
+}
+
 static void send_raw_string_async(const char *text,void *unused)
 {
 	if(!text || !text[0])
 		return;
 	size_t len=strlen(text);
-	while(len>0)
+	if(strchr(text,'\r'))
 	{
-		if(len<MAX_CAND_LEN)
+		char *temp=l_alloca(len);
+		int pos=0;
+		for(int i=0;i<len;i++)
 		{
-			xim.send_string(text,DONT_ESCAPE);
-			break;
+			if(text[i]!='\r')
+				temp[pos++]=text[i];
 		}
-		char temp[256];
-		const char *next=l_gb_offset(text,64);
-		int size=(int)(size_t)(next-text);
-		l_strncpy(temp,text,size);
-		len-=size;
-		text=next;
-		xim.send_string(temp,DONT_ESCAPE);
+		temp[pos]=0;
+		text=temp;
+		len=pos;
+	}
+	if(len==0)
+		return;
+	if(!stream_pending)
+		stream_pending=l_string_new((int)len+1);
+	l_string_append(stream_pending,text,(int)len);
+	if(!stream_sending)
+	{
+		stream_sending=true;
+		send_stream_next(NULL);
 	}
 }
 
@@ -165,12 +228,12 @@ static int encrypt_clipboard_cb(const char *s)
 	char temp[128];
 	if(!s)
 	{
-		y_ui_show_tip(YT("Ã»ÓĞÊı¾İĞèÒª¼ÓÃÜ"));
+		y_ui_show_tip(YT("\xc3\xbb\xd3\xd0\xca\xfd\xbe\xdd\xd0\xe8\xd2\xaa\xbc\xd3\xc3\xdc"/*æ²¡æœ‰æ•°æ®éœ€è¦åŠ å¯†*/));
 		return 0;
 	}
 	if(0!=y_im_book_encrypt(s,temp))
 	{
-		y_ui_show_tip(YT("¼ÓÃÜÊı¾İÊ§°Ü"));
+		y_ui_show_tip(YT("\xbc\xd3\xc3\xdc\xca\xfd\xbe\xdd\xca\xa7\xb0\xdc"/*åŠ å¯†æ•°æ®å¤±è´¥*/));
 		return 0;
 	}
 	y_xim_send_string2(temp,SEND_FLUSH);
@@ -343,7 +406,7 @@ void y_xim_send_keys(const char *s)
 	int keys[256];
 	int count=y_im_parse_keys(s,keys,256);
 	if(count<=0)
-		y_ui_show_tip(YT("¸ñÊ½²»ÕıÈ·"));
+		y_ui_show_tip(YT("\xb8\xf1\xca\xbd\xb2\xbb\xd5\xfd\xc8\xb7"/*æ ¼å¼ä¸æ­£ç¡®*/));
 	else
 		xim.send_keys(keys,count);
 }
@@ -385,7 +448,7 @@ void y_xim_send_string2(const char *s,int flag)
 			{
 				if(!im.Safe)
 				{
-					y_ui_show_tip(YT("·Ç°²È«Êä³ö"));
+					y_ui_show_tip(YT("\xb7\xc7\xb0\xb2\xc8\xab\xca\xe4\xb3\xf6"/*éå®‰å…¨è¾“å‡º*/));
 					return;
 				}
 				y_xim_send_string2("",SEND_FLUSH|SEND_GO);
@@ -398,7 +461,7 @@ void y_xim_send_string2(const char *s,int flag)
 				strcpy(temp,s+5);
 				temp[strlen(temp)-1]=0;
 				y_im_book_key(temp);
-				y_ui_show_tip(YT("ÉèÖÃÃÜÔ¿Íê³É"));
+				y_ui_show_tip(YT("\xc9\xe8\xd6\xc3\xc3\xdc\xd4\xbf\xcd\xea\xb3\xc9"/*è®¾ç½®å¯†é’¥å®Œæˆ*/));
 				return;
 			}
 			else if(!strncmp(s,"$DECRYPT(",9) && l_str_has_suffix(s,")"))
@@ -412,7 +475,7 @@ void y_xim_send_string2(const char *s,int flag)
 				temp[strlen(temp)-1]=0;
 				if(0!=y_im_book_decrypt(temp,temp_output+len))
 				{
-					y_ui_show_tip(YT("½âÃÜÊı¾İÊ§°Ü"));
+					y_ui_show_tip(YT("\xbd\xe2\xc3\xdc\xca\xfd\xbe\xdd\xca\xa7\xb0\xdc"/*è§£å¯†æ•°æ®å¤±è´¥*/));
 					return;
 				}
 			}
@@ -429,7 +492,7 @@ void y_xim_send_string2(const char *s,int flag)
 				{
 					if(0!=y_im_book_encrypt(temp,temp_output+len))
 					{
-						y_ui_show_tip(YT("¼ÓÃÜÊı¾İÊ§°Ü"));
+						y_ui_show_tip(YT("\xbc\xd3\xc3\xdc\xca\xfd\xbe\xdd\xca\xa7\xb0\xdc"/*åŠ å¯†æ•°æ®å¤±è´¥*/));
 						return;
 					}
 				}
@@ -469,16 +532,16 @@ void y_xim_send_string2(const char *s,int flag)
 			}
 			else if(y_im_forward_key(s)==0)
 			{
-				// µ±Ç°ÊÇ¸öÄ£Äâ°´¼ü£¬ºóĞøÓ¦¸ÃÓĞ±êµãµÈÎÄ×ÖĞÅÏ¢
-				// µ«²Ù×÷ÏµÍ³ÄÇÀï°´¼ü´¦Àí¿ÉÄÜÂıÓÚÎÄ×ÖĞÅÏ¢´¦Àí
-				// ÓÃ»§µÃ²»µ½ÕıÈ·µÄÊäÈëË³Ğò
+				// å½“å‰æ˜¯ä¸ªæ¨¡æ‹ŸæŒ‰é”®ï¼Œåç»­åº”è¯¥æœ‰æ ‡ç‚¹ç­‰æ–‡å­—ä¿¡æ¯
+				// ä½†æ“ä½œç³»ç»Ÿé‚£é‡ŒæŒ‰é”®å¤„ç†å¯èƒ½æ…¢äºæ–‡å­—ä¿¡æ¯å¤„ç†
+				// ç”¨æˆ·å¾—ä¸åˆ°æ­£ç¡®çš„è¾“å…¥é¡ºåº
 				goto out;
 			}
 			else if(l_str_has_surround(s,"$IMKEY(",")"))
 			{
 				if(!im.Safe)
 				{
-					y_ui_show_tip(YT("·Ç°²È«Êä³ö"));
+					y_ui_show_tip(YT("\xb7\xc7\xb0\xb2\xc8\xab\xca\xe4\xb3\xf6"/*éå®‰å…¨è¾“å‡º*/));
 					return;
 				}
 				char *temp=l_memdupa0(s+7,strlen(s+7)-1);
@@ -495,7 +558,7 @@ void y_xim_send_string2(const char *s,int flag)
 			{
 				if(!im.Safe)
 				{
-					y_ui_show_tip(YT("·Ç°²È«Êä³ö"));
+					y_ui_show_tip(YT("\xb7\xc7\xb0\xb2\xc8\xab\xca\xe4\xb3\xf6"/*éå®‰å…¨è¾“å‡º*/));
 					return;
 				}
 				if(xim.send_keys)
@@ -504,13 +567,13 @@ void y_xim_send_string2(const char *s,int flag)
 					int keys[256];
 					int count=y_im_parse_keys(temp,keys,256);
 					if(count<=0)
-						y_ui_show_tip(YT("¸ñÊ½²»ÕıÈ·"));
+						y_ui_show_tip(YT("\xb8\xf1\xca\xbd\xb2\xbb\xd5\xfd\xc8\xb7"/*æ ¼å¼ä¸æ­£ç¡®*/));
 					else
 						xim.send_keys(keys,count);
 				}
 				else
 				{
-					y_ui_show_tip(YT("²»Ö§³Ö´Ë¹¦ÄÜ"));
+					y_ui_show_tip(YT("\xb2\xbb\xd6\xa7\xb3\xd6\xb4\xcb\xb9\xa6\xc4\xdc"/*ä¸æ”¯æŒæ­¤åŠŸèƒ½*/));
 				}
 			}
 #endif // L_USE_COROUTINE
@@ -519,11 +582,11 @@ void y_xim_send_string2(const char *s,int flag)
 				int ret=y_im_history_redirect_run();
 				if(ret==-1)
 				{
-					y_ui_show_tip(YT("µ±Ç°ÅäÖÃ²»Ö§³ÖÕâÑùÔËĞĞ"));
+					y_ui_show_tip(YT("\xb5\xb1\xc7\xb0\xc5\xe4\xd6\xc3\xb2\xbb\xd6\xa7\xb3\xd6\xd5\xe2\xd1\xf9\xd4\xcb\xd0\xd0"/*å½“å‰é…ç½®ä¸æ”¯æŒè¿™æ ·è¿è¡Œ*/));
 				}
 				else if(ret==0)
 				{
-					y_ui_show_tip(YT("Ã»ÓĞÆ¥ÅäµÄÊı¾İ"));
+					y_ui_show_tip(YT("\xc3\xbb\xd3\xd0\xc6\xa5\xc5\xe4\xb5\xc4\xca\xfd\xbe\xdd"/*æ²¡æœ‰åŒ¹é…çš„æ•°æ®*/));
 				}
 			}
 			else if(!strcmp(s,"$EXIT()"))
@@ -642,12 +705,12 @@ void y_im_set_last_code(const char *s,const char *cand)
 	if(cand)
 	{
 		cand+=y_im_str_desc(cand,NULL);
-		// ÉÏ´ÎÑ¡Ôñ´íÎó£¬µ«±àÂë¿ÉÄÜÒª±»¸´ÓÃ
+		// ä¸Šæ¬¡é€‰æ‹©é”™è¯¯ï¼Œä½†ç¼–ç å¯èƒ½è¦è¢«å¤ç”¨
 		if(!strcmp(cand,"$GO(action:undo)"))
 			return;
 		if(!strcmp(cand,"$BACKSPACE(LAST)"))
 			return;
-		// Èç¹ûÖ®Ç°ÊÇ·¢ËÍrepeat_code°´¼ü£¬Ôò¿ÉÄÜĞÎ³ÉËÀÑ­»·
+		// å¦‚æœä¹‹å‰æ˜¯å‘é€repeat_codeæŒ‰é”®ï¼Œåˆ™å¯èƒ½å½¢æˆæ­»å¾ªç¯
 		if(l_str_has_prefix(cand,"$IMKEY("))
 			return;
 	}
@@ -976,6 +1039,20 @@ int y_im_config_path(void)
 #else
 	l_setenv("_DATA",y_im_get_path("DATA"),1);
 	l_setenv("_HOME",y_im_get_path("HOME"),1);
+#endif
+
+#ifdef _WIN64
+	{
+		char *temp=l_getcwd();
+		const char *path=getenv("Path");
+		if(path && !strstr(path,temp))
+		{
+			char *newpath=l_sprintf("%s\\w64;%s",temp,path);
+			l_setenv("Path",newpath,1);
+			l_free(newpath);
+		}
+		l_free(temp);
+	}
 #endif
 
 #if defined(__linux__) && !defined(CFG_XIM_ANDROID)
@@ -2397,7 +2474,7 @@ char *y_im_str_escape(const char *s,int commit,int64_t t)
 		else if(!strncmp(ps,"WEEK",4) || !strncmp(ps,"week",4))
 		{
 			static const char *week_name[]=
-				{"ÈÕ","Ò»","¶ş","Èı","ËÄ","Îå","Áù",""};
+				{"æ—¥","ä¸€","äºŒ","ä¸‰","å››","äº”","å…­",""};
 			const char *tmp=(char*)week_name[tm->tm_wday];
 			str_replace(ps-1,5,tmp);
 		}
@@ -2721,7 +2798,7 @@ char *y_im_find_url2(const char *pre,int next)
 		}
 		if(url[0]=='*' && url[1]==next && url[2]==0)
 		{
-			// ÕâÊ±ºòlast_codeÓ¦¸ÃÃ»ÓĞÆäËûÓÃÍ¾
+			// è¿™æ—¶å€™last_codeåº”è¯¥æ²¡æœ‰å…¶ä»–ç”¨é€”
 			snprintf(last_code,60,"%s%c",pre,next);
 			return last_code;
 		}
@@ -2812,13 +2889,13 @@ void y_im_about_self(void)
 	char temp[2048];
 	int pos=0;
 	
-	pos=sprintf(temp,"%s%s\n",YT("×÷Õß£º"),"dgod");
-	pos+=sprintf(temp+pos,"%s%s\n",YT("ÂÛÌ³£º"),"yong.dgod.net");
-	pos+=sprintf(temp+pos,"%s%s\n",YT("±àÒëÊ±¼ä£º"),YONG_VERSION);
-	/*pos+=*/sprintf(temp+pos,"%s%s",YT("¸ĞĞ»£º"),"stb, nanosvg");
+	pos=sprintf(temp,"%s%s\n",YT("\xd7\xf7\xd5\xdf\xa3\xba"/*ä½œè€…ï¼š*/),"dgod");
+	pos+=sprintf(temp+pos,"%s%s\n",YT("\xc2\xdb\xcc\xb3\xa3\xba"/*è®ºå›ï¼š*/),"yong.dgod.net");
+	pos+=sprintf(temp+pos,"%s%s\n",YT("\xb1\xe0\xd2\xeb\xca\xb1\xbc\xe4\xa3\xba"/*ç¼–è¯‘æ—¶é—´ï¼š*/),YONG_VERSION);
+	/*pos+=*/sprintf(temp+pos,"%s%s",YT("\xb8\xd0\xd0\xbb\xa3\xba"/*æ„Ÿè°¢ï¼š*/),"stb, nanosvg");
 	
 #if 0
-	pos+=sprintf(temp+pos,"%s%d",YT("»úÆ÷Âë£º"),(int)y_im_gen_mac());
+	pos+=sprintf(temp+pos,"%s%d",YT("æœºå™¨ç ï¼š"),(int)y_im_gen_mac());
 #endif
 
 	y_ui_show_message(temp);
@@ -3118,7 +3195,7 @@ int y_im_get_keymap(char *name,int len)
 		if(p)
 		{
 			char keymap[64];
-			l_gb_to_utf8(YT("×Ö¸ùÍ¼"),keymap,sizeof(keymap));
+			l_gb_to_utf8(YT("\xd7\xd6\xb8\xf9\xcd\xbc"/*å­—æ ¹å›¾*/),keymap,sizeof(keymap));
 			snprintf(name,len,"%s%s",p,keymap);
 			return 0;
 		}
@@ -3337,7 +3414,7 @@ int y_im_handle_menu(const char *cmd)
 		l_gb_to_utf8(out,file,sizeof(file));
 		y_im_backup_file(file,".bak");
 		y_im_run_tool("tool_optimize",0,0);
-		y_ui_show_message(YT("Íê³É"));
+		y_ui_show_message(YT("\xcd\xea\xb3\xc9"/*å®Œæˆ*/));
 	}
 	else if(!strcmp(cmd,"$MBM"))
 	{
@@ -3358,7 +3435,7 @@ int y_im_handle_menu(const char *cmd)
 		if(ret!=0) return 0;
 		y_im_remove_file(out);
 		YongReloadAllTip();
-		y_ui_show_message(YT("Íê³É"));
+		y_ui_show_message(YT("\xcd\xea\xb3\xc9"/*å®Œæˆ*/));
 	}
 #if !defined(CFG_NO_HELPER)
 	else if(!strcmp(cmd,"$MBEDIT"))

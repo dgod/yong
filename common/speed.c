@@ -109,14 +109,18 @@ char *y_im_speed_stat(void)
 	sprintf(format,"%s: %%d%s \t%s: %%d%s\n"
 		"%s: %%.2f%s \t%s: %%.2f%s \t%s: %%.2f%s\n"
 		"%s: %%.2f%s \t%s: %%.2f%s\n",
-			YT("ÊäÈë"),YT("×Ö"),YT("ËÙ¶È"),YT("×Ö/·Ö"),
-			YT("»÷¼ü"),YT("¼ü/Ãë"),YT("Âë³¤"),YT("¼ü/×Ö"),YT("¿Õ¸ñ"),YT("´Î/×Ö"),
-			YT("Ñ¡×Ö"),YT("´Î/×Ö"),YT("»ØÍË"),YT("´Î/×Ö")
+			YT("\xca\xe4\xc8\xeb"/*è¾“å…¥*/),YT("\xd7\xd6"/*å­—*/),
+			YT("\xcb\xd9\xb6\xc8"/*é€Ÿåº¦*/),YT("\xd7\xd6/\xb7\xd6"/*å­—/åˆ†*/),
+			YT("\xbb\xf7\xbc\xfc"/*å‡»é”®*/),YT("\xbc\xfc/\xc3\xeb"/*é”®/ç§’*/),
+			YT("\xc2\xeb\xb3\xa4"/*ç é•¿*/),YT("\xbc\xfc/\xd7\xd6"/*é”®/å­—*/),
+			YT("\xbf\xd5\xb8\xf1"/*ç©ºæ ¼*/),YT("\xb4\xce/\xd7\xd6"/*æ¬¡/å­—*/),
+			YT("\xd1\xa1\xd7\xd6"/*é€‰å­—*/),YT("\xb4\xce/\xd7\xd6"/*æ¬¡/å­—*/),
+			YT("\xbb\xd8\xcd\xcb"/*å›žé€€*/),YT("\xb4\xce/\xd7\xd6"/*æ¬¡/å­—*/)
 		);
 	
 	speed=&speed_all;
 	zi=speed->zi+0.01;
-	len+=sprintf(res+len,"%s\n%s",YT("È«²¿"),split);
+	len+=sprintf(res+len,"%s\n%s",YT("\xc8\xab\xb2\xbf"/*å…¨éƒ¨*/),split);
 	len+=sprintf(res+len,format,
 			speed->zi,speed->speed,
 			speed->key*1.0f/(speed->last+(speed->last?0:1)),speed->key/zi,speed->space/zi,
@@ -125,7 +129,7 @@ char *y_im_speed_stat(void)
 
 	speed=&speed_top;
 	zi=speed->zi+0.01;
-	len+=sprintf(res+len,"%s\n%s",YT("×î¸ß"),split);
+	len+=sprintf(res+len,"%s\n%s",YT("\xc8\xab\xb2\xbf"/*æœ€é«˜*/),split);
 	len+=sprintf(res+len,format,
 			speed->zi,speed->speed,
 			speed->key*1.0f/(speed->last+(speed->last?0:1)),speed->key/zi,speed->space/zi,
@@ -134,7 +138,7 @@ char *y_im_speed_stat(void)
 	
 	speed=&speed_last;
 	zi=speed->zi+0.01;
-	len+=sprintf(res+len,"%s\n%s",YT("ÉÏÒ»´Î"),split);
+	len+=sprintf(res+len,"%s\n%s",YT("\xc9\xcf\xd2\xbb\xb4\xce"/*ä¸Šä¸€æ¬¡*/),split);
 	/*len+=*/sprintf(res+len,format,
 			speed->zi,speed->speed,
 			speed->key*1.0f/(speed->last+(speed->last?0:1)),speed->key/zi,speed->space/zi,

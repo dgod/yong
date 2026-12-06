@@ -230,9 +230,9 @@ bool y_replace_enable(int enable)
 	else
 		R->enable=enable;
 	if(R->enable)
-		y_ui_show_tip(YT("¿ªÆôÎÄ×ÖÌæ»»¹¦ÄÜ"));
+		y_ui_show_tip(YT("\xbf\xaa\xc6\xf4\xce\xc4\xd7\xd6\xcc\xe6\xbb\xbb\xb9\xa6\xc4\xdc"/*å¼€å¯æ–‡å­—æ›¿æ¢åŠŸèƒ½*/));
 	else
-		y_ui_show_tip(YT("¹Ø±ÕÎÄ×ÖÌæ»»¹¦ÄÜ"));
+		y_ui_show_tip(YT("\xb9\xd8\xb1\xd5\xce\xc4\xd7\xd6\xcc\xe6\xbb\xbb\xb9\xa6\xc4\xdc"/*å…³é—­æ–‡å­—æ›¿æ¢åŠŸèƒ½*/));
 	return true;
 }
 

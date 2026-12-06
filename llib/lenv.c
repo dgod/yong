@@ -161,14 +161,14 @@ char *l_getenv_gb(const char *name,char *buf,int size)
 #ifdef _WIN32
 int l_setenv(const char *name,const char *value,int overwrite)
 {
-	char temp[256];
+	char temp[8192];
 	if(!overwrite)
 	{
 		if(l_getenv(name,temp,sizeof(temp)))
 			return 0;
 	}
 	snprintf(temp,sizeof(temp),"%s=%s",name,value);
-	wchar_t temp2[256];
+	wchar_t temp2[8192];
 	l_utf8_to_utf16(temp,temp2,sizeof(temp2));
 	return _wputenv(temp2);
 }

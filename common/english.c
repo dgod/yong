@@ -364,9 +364,22 @@ bool y_english_from_cnen(void)
  * english's num translate
  */
 
-static char *ch_0[]={"©–","Áã"};
-static char *ch_19[]={"Ò»¶şÈıËÄÎåÁùÆß°Ë¾Å","Ò¼·¡ÈşËÁÎéÂ½Æâ°Æ¾Á"};
-static char *cht_19[]={"Ò»¶şÈıËÄÎåÁùÆß°Ë¾Å","Ò¼ÙE…¢ËÁÎéê‘Æâ°Æ¾Á"};
+static const char *ch_0[]={
+	"\xa9\x96",			// ã€‡
+	"\xc1\xe3",			// é›¶
+};
+static const char *ch_19[]={
+	// ä¸€äºŒä¸‰å››äº”å…­ä¸ƒå…«ä¹
+	"\xd2\xbb\xb6\xfe\xc8\xfd\xcb\xc4\xce\xe5\xc1\xf9\xc6\xdf\xb0\xcb\xbe\xc5",
+	// å£¹è´°åè‚†ä¼é™†æŸ’æŒç–
+	"\xd2\xbc\xb7\xa1\xc8\xfe\xcb\xc1\xce\xe9\xc2\xbd\xc6\xe2\xb0\xc6\xbe\xc1",
+};
+static const char *cht_19[]={
+	// ä¸€äºŒä¸‰å››äº”å…­ä¸ƒå…«ä¹
+	"\xd2\xbb\xb6\xfe\xc8\xfd\xcb\xc4\xce\xe5\xc1\xf9\xc6\xdf\xb0\xcb\xbe\xc5",
+	// å£¹è²³åƒè‚†ä¼é™¸æŸ’æŒç–
+	"\xd2\xbc\xd9\x45\x85\xa2\xcb\xc1\xce\xe9\xea\x91\xc6\xe2\xb0\xc6\xbe\xc1",
+};
 
 #if 0
 static int n_spec_count(const char *in,int spec)
@@ -586,15 +599,15 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 				int year,month,day;
 				int ret=l_sscanf(s,"%d.%d.%d",&year,&month,&day);
 				int len=l_int_to_str(year,NULL,(which?0:L_INT2STR_HZ|L_INT2STR_ZERO0),o);
-				strcpy(o+len,"Äê");len+=2;
+				strcpy(o+len,"å¹´");len+=2;
 				if(ret>1)
 				{
 					len+=l_int_to_str(month,NULL,(which?0:L_INT2STR_INDIRECT),o+len);
-					strcpy(o+len,"ÔÂ");len+=2;
+					strcpy(o+len,"æœˆ");len+=2;
 					if(ret>2)
 					{
 						len+=l_int_to_str(day,NULL,(which?0:L_INT2STR_INDIRECT),o+len);
-						strcpy(o+len,"ÈÕ");
+						strcpy(o+len,"æ—¥");
 					}
 				}
 				break;
@@ -603,11 +616,11 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 			{
 				int year,month,day;
 				l_sscanf(s,"%d.%d.%d",&year,&month,&day);
-				int len=sprintf(o,"%s","Å©Àú");
+				int len=sprintf(o,"%s","\xc5\xa9\xc0\xfa"/*å†œå†*/);
 				int ret=y_im_nl_from_day(o+len,year,month,day);
 				if(ret!=0)
 				{
-					strcat(cand[i],YT("·¶Î§³¬ÏŞ"));
+					strcat(cand[i],YT("\xb7\xb6\xce\xa7\xb3\xac\xcf\xde"/*èŒƒå›´è¶…é™*/));
 				}
 				break;
 			}
@@ -616,17 +629,17 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 				int ret,len,h,m,sec;
 				ret=l_sscanf(s,"%d:%d:%d",&h,&m,&sec);
 				len=l_int_to_str(h,NULL,L_INT2STR_INDIRECT,o);
-				strcpy(o+len,"µã");
+				strcpy(o+len,"\xb5\xe3"/*ç‚¹*/);
 				len+=2;
 				if(ret>1)
 				{
 					len+=l_int_to_str(m,NULL,L_INT2STR_HZ|L_INT2STR_MINSEC,o+len);
-					strcpy(o+len,"·Ö");
+					strcpy(o+len,"\xb7\xd6"/*åˆ†*/);
 					len+=2;
 					if(ret>2)
 					{
 						len+=l_int_to_str(sec,NULL,L_INT2STR_HZ|L_INT2STR_MINSEC,o+len);
-						strcpy(o+len,"Ãë");
+						strcpy(o+len,"\xc3\xeb"/*ç§’*/);
 					}
 				}
 				break;
@@ -636,13 +649,13 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 				int ret,len,p0;
 				char p1[8];
 				ret=l_sscanf(s,"%d.%7[^%]",&p0,p1);
-				len=sprintf(o,"%s","°Ù·ÖÖ®");
+				len=sprintf(o,"%s","\xb0\xd9\xb7\xd6\xd6\xae"/*ç™¾åˆ†ä¹‹*/);
 				len+=l_int_to_str(p0,NULL,L_INT2STR_INDIRECT,o+len);
 				if(ret>1)
 				{
 					const char *num0=ch_0[0];
 					const char *num19=ch_19[0];
-					strcpy(o+len,"µã");len+=2;
+					strcpy(o+len,"\xb5\xe3"/*ç‚¹*/);len+=2;
 					for(int j=0;p1[j]!=0;j++)
 					{
 						int n=p1[j]-'0';
@@ -681,7 +694,7 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 			}
 			case 'm':
 			{
-				/* ²âÊÔÀı×Ó 101,100001,208,2008,120000,101101,0.34£¬0.04 */
+				/* æµ‹è¯•ä¾‹å­ 101,100001,208,2008,120000,101101,0.34ï¼Œ0.04 */
 				int64_t yuan=0;
 				uint8_t jiao=0,fen=0;
 				l_sscanf(s,"%"PRId64".%c%c",&yuan,&jiao,&fen);
@@ -692,11 +705,11 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 				if(yuan)
 				{
 					parse_decimal(1,yuan,o);
-					strcat(o,"Ôª");
+					strcat(o,"\xd4\xaa"/*å…ƒ*/);
 				}
 				if(!jiao && !fen)
 				{
-					strcat(o,"Õû");
+					strcat(o,"\xd5\xfb"/*æ•´*/);
 				}
 				else
 				{
@@ -706,7 +719,7 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 					{
 						memcpy(o+len,num+(jiao-1)*2,2);
 						len+=2;
-						strcpy(o+len,"½Ç");
+						strcpy(o+len,"\xbd\xc7"/*è§’*/);
 						len+=2;
 					}
 					else if(yuan!=0)
@@ -720,11 +733,11 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 						memcpy(o+len,num+(fen-1)*2,2);
 						len+=2;
 						o[len]=0;
-						strcpy(o+len,"·Ö");
+						strcpy(o+len,"\xb7\xd6"/*åˆ†*/);
 					}
 					else
 					{
-						strcat(o,"Õû");
+						strcat(o,"\xd5\xfb"/*æ•´*/);
 					}
 				}
 				break;
@@ -893,8 +906,8 @@ static void parse_decimal(int sel,int64_t val,char *s)
 }
 
 /*
- * ²âÊÔÀı×Ó
- * 101,100001,208,2008,120000,101101,0.34£¬0.04
+ * æµ‹è¯•ä¾‹å­
+ * 101,100001,208,2008,120000,101101,0.34ï¼Œ0.04
  */
 #if 0
 static int MoneyGet(char cand[][MAX_CAND_LEN+1],int pos,int count)
@@ -910,7 +923,7 @@ static int MoneyGet(char cand[][MAX_CAND_LEN+1],int pos,int count)
 	if(yuan)
 	{
 		parse_decimal(1,yuan,s);
-		strcat(s,"Ôª");
+		strcat(s,"å…ƒ");
 	}
 	if(jiao<10 && !(jiao==0 && fen==0) && !(jiao==0 && fen==10))
 	{
@@ -929,7 +942,7 @@ static int MoneyGet(char cand[][MAX_CAND_LEN+1],int pos,int count)
 		s[len]=0;
 		if(jiao>0)
 		{
-			strcpy(s+len,"½Ç");
+			strcpy(s+len,"è§’");
 			len+=2;
 		}
 		if(fen<10)
@@ -939,21 +952,21 @@ static int MoneyGet(char cand[][MAX_CAND_LEN+1],int pos,int count)
 				memcpy(s+len,num+(fen-1)*2,2);
 				len+=2;
 				s[len]=0;
-				strcpy(s+len,"·Ö");
+				strcpy(s+len,"åˆ†");
 			}
 			else
 			{
-				strcat(s,"Õû");
+				strcat(s,"æ•´");
 			}
 		}
 		else
 		{
-			strcat(s,"Õû");
+			strcat(s,"æ•´");
 		}
 	}
 	else
 	{
-		strcat(s,"Õû");
+		strcat(s,"æ•´");
 	}
 	return 0;
 }
@@ -1152,7 +1165,7 @@ static int DictSet(const char *s)
 	e->Count=0;
 	if(!dict)
 		return 0;
-	// Ö»ÓĞ¹â±êÔÚ×îºóµÄÎ»ÖÃ£¬²ÅÆôÓÃÕâ¸ö¹¦ÄÜ
+	// åªæœ‰å…‰æ ‡åœ¨æœ€åçš„ä½ç½®ï¼Œæ‰å¯ç”¨è¿™ä¸ªåŠŸèƒ½
 	if(!(EIM.CaretPos==-1 || EIM.CaretPos==EIM.CodeLen))
 	{
 		return 0;
@@ -1163,7 +1176,7 @@ static int DictSet(const char *s)
 	if(eim_pipe.Count>0)
 		return 0;
 #endif
-	// Ñ°ÕÒ×îºóÒ»¸öµ¥´ÊµÄ¿ªÊ¼Î»ÖÃ
+	// å¯»æ‰¾æœ€åä¸€ä¸ªå•è¯çš„å¼€å§‹ä½ç½®
 	p=s;
 	t=p+strlen(p)-1;
 	while(t>p)
@@ -1181,7 +1194,7 @@ static int DictSet(const char *s)
 		}
 		t--;
 	}
-	// ¼ì²é×îºóÒ»¸ö×Ö·û´®ÊÇ·ñÊÇ´¿Ó¢ÎÄ×ÖÄ¸×é³É
+	// æ£€æŸ¥æœ€åä¸€ä¸ªå­—ç¬¦ä¸²æ˜¯å¦æ˜¯çº¯è‹±æ–‡å­—æ¯ç»„æˆ
 	for(t=p;*t!=0;t++)
 	{
 		if(*t&0x80)

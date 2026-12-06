@@ -446,7 +446,7 @@ static int xim_preedit_draw(CONN_ID conn_id,CLIENT_ID client_id,const char *s)
 
 static void xim_send_string(CONN_ID conn_id,CLIENT_ID client_id,const char *s,int flags)
 {
-	char out[512];
+	char out[1024];
 	IBusText *text;
 
 	xim_preedit_clear(conn_id,client_id);

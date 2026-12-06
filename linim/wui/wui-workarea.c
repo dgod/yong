@@ -33,7 +33,7 @@ static bool get_xprop_workarea(int *x, int *y, int *w, int *h)
 
 	// Parse: _NET_WORKAREA(CARDINAL) = 0, 0, 1920, 1080
 	int vx, vy, vw, vh;
-	if(sscanf(line, "_NET_WORKAREA(CARDINAL) = %d, %d, %d, %d", &vx, &vy, &vw, &vh) != 4)
+	if(l_sscanf(line, "_NET_WORKAREA(CARDINAL) = %d, %d, %d, %d", &vx, &vy, &vw, &vh) != 4)
 		return false;
 
 	if(x) *x = vx;
