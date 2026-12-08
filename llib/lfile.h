@@ -16,6 +16,7 @@ LDir *l_dir_open(const char *path);
 void l_dir_close(LDir *dir);
 const char *l_dir_read_name(LDir *dir);
 int l_mkdir(const char *name,int mode);
+int l_mkdir_r(const char *name,int mode);
 int l_rmdir(const char *name);
 char **l_readdir(const char *path);
 int l_remove(const char *name);

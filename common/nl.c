@@ -152,8 +152,8 @@ static void LunarDay(int *year,int *month,int *day,int iSpanDays)
 }
 
 static const char *nl_mon[]={
-	"\xd5\xfd"/*正*/,"\xb6\xfe"/*二*/,"c8fd"/*三*/,"cbc4"/*四*/,
-	"\xce\xe5"/*五*/,"c1f9"/*六*/,"c6df"/*七*/,"b0cb"/*八*/,
+	"\xd5\xfd"/*正*/,"\xb6\xfe"/*二*/,"\xc8\xfd"/*三*/,"\xcb\xc4"/*四*/,
+	"\xce\xe5"/*五*/,"\xc1\xf9"/*六*/,"\xc6\xdf"/*七*/,"\xb0\xcb"/*八*/,
 	"\xbe\xc5"/*九*/,"\xca\xae"/*十*/,"\xca\xae\xd2\xbb"/*十一*/,"\xca\xae\xb6\xfe"/*十二*/};
 static const char *nl_day[]={
 	"\xb3\xf5\xd2\xbb"/*初一*/,"\xb3\xf5\xb6\xfe"/*初二*/,

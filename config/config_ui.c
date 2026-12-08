@@ -5,6 +5,11 @@
 #include <assert.h>
 #include <sys/stat.h>
 
+/* lzip.c 中的接口未在 llib.h 中导出 */
+LPtrArray *l_zip_file_names(FILE *fp);
+bool l_zip_file_exists(FILE *fp,const char *name);
+int l_zip_extract(FILE *fp,const char *path);
+
 struct{
 	const char *name;
 	void * list;
@@ -58,6 +63,9 @@ extern int PuncLoad(CUCtrl p,int arc,char **arg);
 extern int PuncSelect(CUCtrl p,int arc,char **arg);
 extern int PuncDelete(CUCtrl p,int arc,char **arg);
 extern int PuncSave(CUCtrl p,int arc,char **arg);
+
+static CUMenu cu_menu_install(void);
+static CUMenu cu_menu_skin(void);
 
 int y_run_tool(int t,int p,bool wait);
 
@@ -273,6 +281,7 @@ CUCtrl cu_ctrl_new(CUCtrl parent,const LXmlNode *node)
 	temp=(char*)l_xml_get_prop(node,"id");
 	if(temp) p->group=l_strdup(temp);
 	temp=(char*)l_xml_get_prop(node,"text");
+	const char *text_origin=temp;
 	p->text=cu_translate(temp);
 	temp=(char*)l_xml_get_prop(node,"config");
 	if(temp)
@@ -341,6 +350,10 @@ CUCtrl cu_ctrl_new(CUCtrl parent,const LXmlNode *node)
 	if(p->type==CU_ITEM && temp!=NULL && !strcmp(temp,"LoadIMList();"))
 	{
 		p->menu=cu_menu_install();
+	}
+	if(p->type==CU_ITEM && text_origin!=NULL && !strcmp(text_origin,"皮肤"))
+	{
+		p->menu=cu_menu_skin();
 	}
 	temp=(char*)l_xml_get_prop(node,"save");
 	p->save=cu_action_new(temp);
@@ -1330,7 +1343,8 @@ int cu_menu_append(CUMenu m,char *text,void (*cb)(void*,void*),void *arg,LFreeFu
 		CUMenuEntry e=m->entries+i;
 		if(e->text!=NULL)
 		{
-			if(!strcmp(e->text,text))
+			/* 空字符串表示分隔符，可以重复出现 */
+			if(e->text[0] && text[0] && !strcmp(e->text,text))
 			{
 				l_free(text);
 				return 0;
@@ -1373,7 +1387,58 @@ static void cu_install_im(void *resv,void *param)
 	cu_quit();
 }
 
-CUMenu cu_menu_install(void)
+static void cu_import_im(void *resv,void *param)
+{
+	char *file;
+	FILE *fp;
+	LPtrArray *arr;
+	CUCtrl root;
+	int i;
+	int found=0;
+
+	file=cu_choose("zip");
+	if(!file)
+		return;
+	fp=l_file_open(file,"rb",NULL);
+	l_free(file);
+	if(!fp)
+		return;
+	arr=l_zip_file_names(fp);
+	if(arr)
+	{
+		for(i=0;i<l_ptr_array_length(arr);i++)
+		{
+			const char *name=l_ptr_array_nth(arr,i);
+			if(l_str_has_prefix(name,"entry/"))
+			{
+				found=1;
+				break;
+			}
+		}
+		l_ptr_array_free(arr,l_free);
+	}
+	if(!found)
+	{
+		fclose(fp);
+		root=cu_ctrl_list_from_type(CU_WINDOW);
+		if(root)
+			cu_alert(root,"所选文件不是可导入的词库，缺少 entry 目录");
+		return;
+	}
+	if(l_zip_extract(fp,y_im_get_path("HOME"))!=0)
+	{
+		fclose(fp);
+		root=cu_ctrl_list_from_type(CU_WINDOW);
+		if(root)
+			cu_alert(root,"导入失败");
+		return;
+	}
+	fclose(fp);
+	cu_reload();
+	cu_quit();
+}
+
+static CUMenu cu_menu_install(void)
 {
 	CUMenu m=NULL;
 	char home[256];
@@ -1433,6 +1498,70 @@ USER:
 		use_user=1;
 		goto USER;
 	}
+	cu_menu_append(m,l_strdup(""),cu_install_im,NULL,l_free);
+	cu_menu_append(m,cu_translate("导入"),cu_import_im,NULL,l_free);
+
+	return m;
+}
+
+static void cu_import_skin(void *resv,void *param)
+{
+	char *file;
+	const char *base;
+	char home[256];
+	char dst[512];
+	FILE *fp;
+	CUCtrl root;
+	CUCtrl list;
+
+	file=cu_choose("zip");
+	if(!file)
+		return;
+	fp=l_file_open(file,"rb",NULL);
+	if(!fp)
+	{
+		l_free(file);
+		return;
+	}
+	if(!l_zip_file_exists(fp,"skin.ini"))
+	{
+		fclose(fp);
+		root=cu_ctrl_list_from_type(CU_WINDOW);
+		if(root)
+			cu_alert(root,"所选文件不是可导入的皮肤，缺少 skin.ini");
+		l_free(file);
+		return;
+	}
+	fclose(fp);
+	base=strrchr(file,'/');
+	if(!base)
+		base=strrchr(file,'\\');
+	base=base?base+1:file;
+	root=cu_ctrl_list_from_type(CU_WINDOW);
+	snprintf(home,sizeof(home),"%s/skin",y_im_get_path("HOME"));
+	l_mkdir_r(home,0755);
+	snprintf(dst,sizeof(dst),"%s/%s",home,base);
+	if(strcmp(dst,file)!=0 && l_file_copy(dst,file,NULL)!=0)
+	{
+		if(root)
+			cu_alert(root,"导入皮肤失败");
+		l_free(file);
+		return;
+	}
+	l_free(file);
+	list=root?cu_ctrl_from_group(root,"skin-name"):NULL;
+	if(list)
+	{
+		char *arg[]={"skin-name","skin-style","skin-status","skin-input"};
+		LoadSkinList(list,0,NULL);
+		PreviewSkin(list,4,arg);
+	}
+}
+
+static CUMenu cu_menu_skin(void)
+{
+	CUMenu m=cu_menu_new(1);
+	cu_menu_append(m,cu_translate("导入"),cu_import_skin,NULL,l_free);
 	return m;
 }
 

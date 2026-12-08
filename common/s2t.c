@@ -75,7 +75,7 @@ static bool replace_s2t_phrase(char *in,int len,const uint16_t *base,int nmemb,c
 				int l2=t[0]&0xf;
 				if(len<l2)
 					r=-1;
-				if(len>l2)
+				else if(len>l2)
 					r=1;
 				else
 					r=memcmp(in,t+1,len);

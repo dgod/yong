@@ -1,12 +1,4 @@
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
-
-#include "ltypes.h"
-#include "lmem.h"
-#include "lzlib.h"
-#include "lbits.h"
-#include "ltricky.h"
+#include "llib.h"
 
 #define LOCAL_FILE_SIGNATURE	0x04034b50
 #define CENTRAL_FILE_SIGNATURE	0x02014b50
@@ -57,10 +49,10 @@ typedef struct{
 	uint16_t flag;
 	uint16_t comp;
 	uint16_t mtime;
+	uint16_t mdate;
 	uint32_t crc;
 	uint32_t size;
 	uint32_t usize;
-	uint16_t mdate;
 	uint16_t name;
 	uint16_t extra;
 	uint16_t comment;
@@ -165,6 +157,26 @@ out:
 	return -1;
 }
 
+/* 依次读取中央目录中的条目，name 由调用者释放 */
+static int l_zip_read_central_file(FILE *fp,LZipCentralFile *c,char **name)
+{
+	int len;
+
+	if(sizeof(*c)!=fread(c,1,sizeof(*c),fp))
+		return -1;
+	if(c->signature!=CENTRAL_FILE_SIGNATURE)
+		return -1;
+	len=c->name;
+	*name=l_alloc(len+1);
+	if((size_t)len!=fread(*name,1,len,fp))
+	{
+		l_zfree(*name);
+		return -1;
+	}
+	(*name)[len]=0;
+	return 0;
+}
+
 static int l_zip_get_local_file(FILE *fp,const char *name,LZipLocalFile *h)
 {
 	size_t name_len=strlen(name);
@@ -265,6 +277,8 @@ char *l_zip_file_get_contents(FILE *fp,const char *name,size_t *length)
 	{
 		return NULL;
 	}
+	if(h.comp==COMP_Store && h.size!=h.usize)
+		return NULL;
 	res=l_alloc((h.usize+1+15)&~0x0f);
 	if(h.comp==COMP_Store)
 	{		
@@ -290,5 +304,94 @@ char *l_zip_file_get_contents(FILE *fp,const char *name,size_t *length)
 		}
 	}
 	return res;
+}
+
+LPtrArray *l_zip_file_names(FILE *fp)
+{
+	LZipEndOfFile e;
+	LZipCentralFile c;
+
+	if(!fp || 0!=l_zip_get_end_of_file(fp,&e))
+		return NULL;
+	LPtrArray *res=l_ptr_array_new(e.central_total);
+	if(0!=fseek(fp,e.offset,SEEK_SET))
+	{
+		l_ptr_array_free(res,NULL);
+		return NULL;
+	}
+	for(int i=0;i<e.central_total;i++)
+	{
+		char *name;
+		if(0!=l_zip_read_central_file(fp,&c,&name))
+			goto out;
+		l_ptr_array_append(res,name);
+		skip(c.extra);
+		skip(c.comment);
+	}
+	return res;
+out:
+	l_ptr_array_free(res,l_free);
+	return NULL;
+}
+
+/* 拒绝绝对路径以及含 : \ 和 .. 段的路径，防止解压时写出目标目录 */
+static bool l_zip_name_is_safe(const char *name)
+{
+	const char *p;
+
+	if(!name[0] || name[0]=='/' || strpbrk(name,":\\"))
+		return false;
+	for(p=name;(p=strstr(p,".."))!=NULL;p+=2)
+	{
+		if((p==name || p[-1]=='/') && (p[2]==0 || p[2]=='/'))
+			return false;
+	}
+	return true;
+}
+
+int l_zip_extract(FILE *fp,const char *path)
+{
+	LPtrArray *arr=l_zip_file_names(fp);
+	int ret=0;
+
+	if(!arr)
+		return -1;
+	for(int i=0;i<l_ptr_array_length(arr);i++)
+	{
+		const char *name=l_ptr_array_nth(arr,i);
+		char *content;
+		char *file;
+		char *slash;
+		size_t length;
+
+		if(!l_zip_name_is_safe(name))
+			continue;
+		file=l_sprintf("%s/%s",path,name);
+		if(l_str_has_suffix(name,"/"))
+		{
+			l_mkdir_r(file,0755);
+			l_free(file);
+			continue;
+		}
+		slash=strrchr(file,'/');
+		if(slash)
+		{
+			*slash=0;
+			l_mkdir_r(file,0755);
+			*slash='/';
+		}
+		content=l_zip_file_get_contents(fp,name,&length);
+		if(!content || 0!=l_file_set_contents(file,content,length,NULL))
+		{
+			l_free(content);
+			l_free(file);
+			ret=-1;
+			break;
+		}
+		l_free(content);
+		l_free(file);
+	}
+	l_ptr_array_free(arr,l_free);
+	return ret;
 }
 

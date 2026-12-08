@@ -168,6 +168,7 @@ aman 阿曼
 amani 阿玛尼
 amao 阿毛
 amaoagou 阿猫阿狗
+amen 阿门
 amusitedan 阿姆斯特丹
 an 按 安 案 俺 暗 岸 谙 黯 鞍 氨 庵 桉 鹌 胺 铵 揞 犴 埯 唵 垵 广
 anaerhan 阿娜尔汗
@@ -1469,6 +1470,7 @@ beidan 被单
 beidao 被盗
 beidaoerchi 背道而驰
 beidi 背地
+beidian 北电
 beidiao 贝雕
 beidili 背地里
 beidong 被动
@@ -4820,6 +4822,7 @@ chifa 吃法
 chifan 吃饭
 chifeng 赤峰
 chifu 尺幅
+chiganmojin 吃干抹尽
 chiganmojing 吃干抹净
 chigu 持股
 chigua 吃瓜
@@ -7764,6 +7767,7 @@ diankong 电控
 diankuan 垫款
 diankuang 癫狂
 dianlaidaoqu 颠来倒去
+dianlaidianqu 点来点去
 dianlan 电缆
 dianlanse 靛蓝色
 dianle 点了 垫了
@@ -9065,6 +9069,7 @@ dumen 独门
 dumenduyuan 独门独院
 dumiao 独苗 读秒
 dumo 镀膜
+dumu 杜牧
 dumubuchenglin 独木不成林
 dumunanzhi 独木难支
 dumuqiao 独木桥
@@ -14215,6 +14220,7 @@ heiban 黑板
 heibanbao 黑板报
 heibang 黑帮
 heibuliuqiu 黑不溜秋
+heichangzhi 黑长直
 heichenchen 黑沉沉
 heidao 黑道
 heidengxiahuo 黑灯瞎火
@@ -15923,7 +15929,7 @@ huocongtianjiang 祸从天降
 huoda 豁达
 huodao 活到
 huodaofukuan 货到付款
-huode 获得 活得
+huode 获得 活得 火的
 huodezhe 获得者
 huodian 火电
 huodianchang 火电厂
@@ -18718,6 +18724,7 @@ jishengchong 寄生虫
 jishenyu 跻身于
 jishi 及时 即使 既是 即时 几时 计时 记时 记事 几十 纪实 疾驶 急事 纪事 技师 集市 基石 忌食 即是
 jishiben 记事本
+jishigan 既视感
 jishijiuren 济世救人
 jishinian 几十年
 jishinianlai 几十年来
@@ -20949,6 +20956,7 @@ kuaiyun 快运
 kuaizai 快哉
 kuaizhirenkou 脍炙人口
 kuaizhuang 块状
+kuaizhunhen 快准狠
 kuaizi 筷子
 kuaizou 快走
 kuaizui 快嘴
@@ -29208,6 +29216,7 @@ pinbo 拼搏
 pincha 品茶
 pinchang 品尝
 pinche 拼车
+pincheng 拼成
 pinchu 频出 拼出 品出
 pinchuan 频传
 pinci 频次
@@ -30195,7 +30204,7 @@ qianque 欠缺
 qianrang 谦让
 qianren 千人 前任 前人
 qianrenzaishu 前人栽树
-qianri 前日
+qianri 前日 千日
 qianru 嵌入 迁入 潜入
 qianrushi 嵌入式
 qiansan 遣散
@@ -35468,6 +35477,7 @@ shibingmen 士兵们
 shibohui 世博会
 shiboqi 示波器
 shibubaxiu 誓不罢休
+shibucunyi 十不存一
 shibude 使不得
 shibuganwei 食不甘味
 shibuguanji 事不关己
@@ -39917,7 +39927,7 @@ tingwo 听我
 tingxi 停息
 tingxia 停下
 tingxialai 停下来
-tingxiang 听想
+tingxiang 挺像 挺想 挺香 挺响
 tingxie 停歇 听写
 tingxin 听信 停薪
 tingxinliuzhi 停薪留职
@@ -44566,7 +44576,7 @@ xiegei 写给
 xiegen 鞋跟
 xiegong 歇工
 xieguan 协管
-xieguo 写过
+xieguo 写过 谢过
 xiehao 写好
 xiehe 协和
 xiehong 泄洪
@@ -52725,6 +52735,7 @@ zhengyinweizheyang 正因为这样
 zhengyishiye 正义事业
 zhengyixing 争议性
 zhengyiyanbiyiyan 睁一眼闭一眼
+zhengyizheng 整一整 争一争 蒸一蒸 正一正
 zhengyizhiyan 睁一只眼
 zhengyong 征用 正用
 zhengyou 争优
@@ -53244,7 +53255,7 @@ zhilaizhiqu 直来直去
 zhilaohu 纸老虎
 zhile 值了 织了 直了
 zhilei 之类 纸类
-zhileng 制冷
+zhileng 制冷 支棱
 zhilezhi 指了指
 zhili 治理 致力 智力 至理 之力 智利 直立
 zhilian 直连 之恋
@@ -53880,7 +53891,7 @@ zhongwenban 中文版
 zhongwenxinxi 中文信息
 zhongwu 中午 重物
 zhongwuqi 重武器
-zhongxi 中西
+zhongxi 中西 中戏
 zhongxia 种下 中下 仲夏
 zhongxian 中线
 zhongxiao 中小 中校 忠孝

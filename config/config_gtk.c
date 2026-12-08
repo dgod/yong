@@ -1288,6 +1288,80 @@ void cu_alert(CUCtrl p,const char *message)
 		cu_step();
 	gtk_window_destroy(GTK_WINDOW(dlg));
 }
+
+static void _cu_choose_response(GtkDialog *dlg,int response_id,gpointer userdata)
+{
+	*(int*)userdata=response_id;
+}
+
+char *cu_choose(const char *extname)
+{
+	char *res=NULL;
+	char *title;
+	char *cancel;
+	char *open;
+	char pattern[256];
+	int response=-1;
+	GtkWidget *dlg;
+	GtkWindow *parent;
+	GtkFileFilter *filter;
+
+	if(!extname || !extname[0])
+		return NULL;
+	if(extname[0]=='.')
+		extname++;
+	snprintf(pattern,sizeof(pattern),"*.%s",extname);
+
+	parent=app?gtk_application_get_active_window(app):NULL;
+	title=cu_translate("选择文件");
+	cancel=cu_translate("取消");
+	open=cu_translate("打开");
+	dlg=gtk_file_chooser_dialog_new(title,parent,
+		GTK_FILE_CHOOSER_ACTION_OPEN,
+		cancel,GTK_RESPONSE_CANCEL,
+		open,GTK_RESPONSE_ACCEPT,
+		NULL);
+	l_free(title);
+	l_free(cancel);
+	l_free(open);
+
+	filter=gtk_file_filter_new();
+	title=cu_translate("文件");
+	{
+		char label[320];
+		snprintf(label,sizeof(label),"%s (%s)",title,pattern);
+		gtk_file_filter_set_name(filter,label);
+	}
+	l_free(title);
+	gtk_file_filter_add_pattern(filter,pattern);
+	gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(dlg),filter);
+	g_object_unref(filter);
+
+	gtk_window_set_modal(GTK_WINDOW(dlg),TRUE);
+	g_signal_connect(dlg,"response",G_CALLBACK(_cu_choose_response),&response);
+	gtk_widget_show(dlg);
+	{
+		GMainContext *ctx=g_main_context_default();
+		while(response==-1)
+			g_main_context_iteration(ctx,TRUE);
+	}
+	if(response==GTK_RESPONSE_ACCEPT)
+	{
+		GFile *file=gtk_file_chooser_get_file(GTK_FILE_CHOOSER(dlg));
+		if(file)
+		{
+			char *path=g_file_get_path(file);
+			if(path)
+			{
+				res=l_strdup(path);
+				g_free(path);
+			}
+			g_object_unref(file);
+		}
+	}
+	gtk_window_destroy(GTK_WINDOW(dlg));
+	return res;
+}
 #else
 int cu_confirm(CUCtrl p,const char *message)
 {
@@ -1323,6 +1397,61 @@ void cu_alert(CUCtrl p,const char *message)
 	gtk_dialog_run(GTK_DIALOG(dlg));
 	gtk_widget_destroy(dlg);
 }
+
+char *cu_choose(const char *extname)
+{
+	char *res=NULL;
+	char *title;
+	char *cancel;
+	char *open;
+	char pattern[256];
+	GtkWidget *dlg;
+	GtkWindow *parent;
+	GtkFileFilter *filter;
+
+	if(!extname || !extname[0])
+		return NULL;
+	if(extname[0]=='.')
+		extname++;
+	snprintf(pattern,sizeof(pattern),"*.%s",extname);
+
+	parent=app?gtk_application_get_active_window(app):NULL;
+	title=cu_translate("选择文件");
+	cancel=cu_translate("取消");
+	open=cu_translate("打开");
+	dlg=gtk_file_chooser_dialog_new(title,parent,
+		GTK_FILE_CHOOSER_ACTION_OPEN,
+		cancel,GTK_RESPONSE_CANCEL,
+		open,GTK_RESPONSE_ACCEPT,
+		NULL);
+	l_free(title);
+	l_free(cancel);
+	l_free(open);
+
+	filter=gtk_file_filter_new();
+	title=cu_translate("文件");
+	{
+		char label[320];
+		snprintf(label,sizeof(label),"%s (%s)",title,pattern);
+		gtk_file_filter_set_name(filter,label);
+	}
+	l_free(title);
+	gtk_file_filter_add_pattern(filter,pattern);
+	gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(dlg),filter);
+	g_object_unref(filter);
+
+	if(gtk_dialog_run(GTK_DIALOG(dlg))==GTK_RESPONSE_ACCEPT)
+	{
+		char *filename=gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dlg));
+		if(filename)
+		{
+			res=l_strdup(filename);
+			g_free(filename);
+		}
+	}
+	gtk_widget_destroy(dlg);
+	return res;
+}
 #endif
 
 #if GTK_CHECK_VERSION(4,0,0)
@@ -1352,24 +1481,36 @@ static void cu_menu_popup_activate(GSimpleAction *action,GVariant *parameter,CUM
 void cu_menu_popup(CUCtrl p,CUMenu m)
 {
 	int i;
+	GMenu *group;
 	if(!m)
 		return;
 	cu_menu_init_self(m);
 	GMenu *model=(GMenu*)gtk_popover_menu_get_menu_model(GTK_POPOVER_MENU(m->self));
 	g_menu_remove_all(model);
 	GActionGroup *actions=(GActionGroup*)g_simple_action_group_new();
+	group=g_menu_new();
 	for(i=0;i<m->count;i++)
 	{
 		CUMenuEntry e=m->entries+i;
 		char temp[32];
 		if(!e->text)
 			break;
+		if(!e->text[0])
+		{
+			/* GtkPopoverMenu 以菜单段之间的分隔线呈现 GMenu 的 section */
+			g_menu_append_section(model,NULL,G_MENU_MODEL(group));
+			g_object_unref(group);
+			group=g_menu_new();
+			continue;
+		}
 		sprintf(temp,"y.test%d",i);
-		g_menu_append(model,e->text,temp);
+		g_menu_append(group,e->text,temp);
 		GSimpleAction *action=g_simple_action_new(temp+2,NULL);
 		g_signal_connect(action,"activate",G_CALLBACK(cu_menu_popup_activate),e);
 		g_action_map_add_action(G_ACTION_MAP(actions),G_ACTION(action));
 	}
+	g_menu_append_section(model,NULL,G_MENU_MODEL(group));
+	g_object_unref(group);
 	if(!gtk_widget_get_parent(m->self))
 		gtk_widget_set_parent(m->self,GTK_WIDGET(cu_ctrl_get_root(p)->self));	
 	gtk_widget_insert_action_group(GTK_WIDGET(m->self),"y",actions);
@@ -1408,7 +1549,15 @@ void cu_menu_popup(CUCtrl p,CUMenu m)
 	{
 		GtkWidget *item;
 		CUMenuEntry e=m->entries+i;
-		if(!e->text) break;
+		if(!e->text)
+			break;
+		if(!e->text[0])
+		{
+			item=gtk_separator_menu_item_new();
+			gtk_menu_shell_append(GTK_MENU_SHELL(m->self),item);
+			gtk_widget_show(item);
+			continue;
+		}
 		item=gtk_menu_item_new_with_label(e->text);
 		gtk_menu_shell_append(GTK_MENU_SHELL(m->self),item);
 		gtk_widget_show(item);

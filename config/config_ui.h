@@ -75,7 +75,7 @@ struct _CUCtrl{
 };
 
 struct _CUMenuEntry{
-	char *text;
+	char *text;	/* 空字符串表示分隔符，NULL 表示未使用的槽位 */
 	void (*cb)(void *,void*);
 	void *arg;
 	LFreeFunc free;
@@ -142,7 +142,6 @@ void cu_menu_destroy_self(CUMenu m);
 CUMenu cu_menu_new(int count);
 void cu_menu_free(CUMenu m);
 int cu_menu_append(CUMenu m,char *text,void (*cb)(void*,void*),void *arg,LFreeFunc arg_free);
-CUMenu cu_menu_install(void);
 
 char *cu_translate(const char *s);
 
@@ -151,6 +150,8 @@ int cu_loop(void (*activate)(CULoopArg *),CULoopArg*);
 int cu_quit(void);
 int cu_step(void);
 int cu_call(void (*cb)(void*),void *arg);
+/* extname 为单个扩展名，如 "zip"；返回 UTF-8 完整路径，调用者用 l_free 释放；取消返回 NULL */
+char *cu_choose(const char *extname);
 
 void cu_show_page(const char *name);
 

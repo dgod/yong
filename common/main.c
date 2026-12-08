@@ -1357,7 +1357,7 @@ static void ShowCurrentState(CONNECT_ID *id)
 	{
 		switch(tip_focus[i]){
 			case 'b':
-				pos+=sprintf(tip+pos," %s",(id->lang==LANG_CN && id->biaodian==LANG_CN)?"。":".");
+				pos+=sprintf(tip+pos," %s",(id->lang==LANG_CN && id->biaodian==LANG_CN)?"\xa1\xa3"/*。*/:".");
 				break;
 			case 'c':
 				pos+=sprintf(tip+pos," %s",id->corner==CORNER_FULL?"\xa9\x96"/*〇*/:"\x81\x37\x9f\x30"/*◗*/);

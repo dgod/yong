@@ -496,6 +496,33 @@ int l_mkdir(const char *name,int mode)
 #endif
 }
 
+int l_mkdir_r(const char *name,int mode)
+{
+	char *temp;
+	int i,ret;
+
+	if(!name || !name[0])
+		return -1;
+	if(l_file_is_dir(name))
+		return 0;
+	temp=l_strdup(name);
+	for(i=1;temp[i];i++)
+	{
+		if(temp[i]!='/' && temp[i]!='\\')
+			continue;
+		temp[i]=0;
+		if(temp[0] && !(i==2 && temp[1]==':') && !l_file_is_dir(temp))
+			l_mkdir(temp,mode);
+		temp[i]='/';
+	}
+	if(l_file_is_dir(temp))
+		ret=0;
+	else
+		ret=l_mkdir(temp,mode);
+	l_free(temp);
+	return ret;
+}
+
 int l_remove(const char *name)
 {
 #ifdef _WIN32

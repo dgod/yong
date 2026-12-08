@@ -599,15 +599,15 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 				int year,month,day;
 				int ret=l_sscanf(s,"%d.%d.%d",&year,&month,&day);
 				int len=l_int_to_str(year,NULL,(which?0:L_INT2STR_HZ|L_INT2STR_ZERO0),o);
-				strcpy(o+len,"年");len+=2;
+				strcpy(o+len,"\xc4\xea"/*年*/);len+=2;
 				if(ret>1)
 				{
 					len+=l_int_to_str(month,NULL,(which?0:L_INT2STR_INDIRECT),o+len);
-					strcpy(o+len,"月");len+=2;
+					strcpy(o+len,"\xd4\xc2"/*月*/);len+=2;
 					if(ret>2)
 					{
 						len+=l_int_to_str(day,NULL,(which?0:L_INT2STR_INDIRECT),o+len);
-						strcpy(o+len,"日");
+						strcpy(o+len,"\xc8\xd5"/*日*/);
 					}
 				}
 				break;
