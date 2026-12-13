@@ -27,6 +27,14 @@ void *l_gb_to_utf16(const char *s,void *out,int size)
 char *l_gb_to_utf8(const char *s,char *out,int size)
 {
 	int len=MultiByteToWideChar(gb_codepage,0,s,-1,NULL,0);
+	if(len>=16384)
+	{
+		WCHAR *temp=l_alloc(sizeof(WCHAR)*(len+1));
+		l_gb_to_utf16(s,temp,sizeof(WCHAR)*(len+1));
+		l_utf16_to_utf8(temp,out,size);
+		l_free(temp);
+		return out;
+	}
 	WCHAR temp[len+1];
 	l_gb_to_utf16(s,temp,sizeof(temp));
 	l_utf16_to_utf8(temp,out,size);
@@ -36,6 +44,14 @@ char *l_gb_to_utf8(const char *s,char *out,int size)
 char *l_utf8_to_gb(const char *s,char *out,int size)
 {
 	int len=MultiByteToWideChar(CP_UTF8,0,s,-1,NULL,0);
+	if(len>=16384)
+	{
+		WCHAR *temp=l_alloc(sizeof(WCHAR)*(len+1));
+		l_utf8_to_utf16(s,temp,sizeof(WCHAR)*(len+1));
+		l_utf16_to_gb(temp,out,size);
+		l_free(temp);
+		return out;
+	}
 	WCHAR temp[len+1];
 	l_utf8_to_utf16(s,temp,sizeof(temp));
 	l_utf16_to_gb(temp,out,size);

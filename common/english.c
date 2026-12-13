@@ -102,7 +102,7 @@ static int EnglishInit(const char *arg)
 		en_commit_select=1;
 	const char *temp=y_im_get_config_data("IM","en_num");
 	if(!temp || !temp[0])
-		strcpy(num_formats,"0dDimYyn:%");
+		strcpy(num_formats,"0OdDimYyn:%");
 	else
 		l_strcpy(num_formats,sizeof(num_formats),temp);
 	EnglishReset();
@@ -504,6 +504,13 @@ static int Num2Set(const char *s)
 					e->Priv1|=1<<i;
 				break;
 			}
+			case 'O':
+			{
+				const char *re="\\d{4}$";
+				if(l_re_test(re,s)>0 && date_is_valid(s) && (strchr(s,'0') || !strchr(num_formats,'d')))
+					e->Priv1|=1<<i;
+				break;
+			}
 			case 'n':
 			{
 				const char *re="^\\d{4}\\.\\d{1,2}\\.\\d{1,2}$";
@@ -582,14 +589,14 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 	int cur=-1;
 	const char *s=(const char*)(uintptr_t)(e->Priv2);
 	int trad=im.Trad?L_INT2STR_TRAD:0;
-	for(int i=0;i<16 && cur<count-1;i++)
+	for(int i=0;i<16 && cur<pos+count-1;i++)
 	{
 		if(!(e->Priv1&(1<<i)))
 			continue;
 		cur++;
 		if(cur<pos)
 			continue;
-		char *o=cand[cur];
+		char *o=cand[cur-pos];
 		int format=num_formats[i];
 		switch(format){
 			case 'y':
@@ -610,6 +617,12 @@ static int Num2Get(char cand[][MAX_CAND_LEN+1],int pos,int count)
 						strcpy(o+len,"\xc8\xd5"/*日*/);
 					}
 				}
+				break;
+			}
+			case 'O':
+			{
+				int year=atoi(s);
+				l_int_to_str(year,NULL,L_INT2STR_HZ|L_INT2STR_ZERO0,o);
 				break;
 			}
 			case 'n':

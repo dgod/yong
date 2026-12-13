@@ -515,7 +515,7 @@ bahuang 八荒
 bahuoguan 拔火罐
 bai 百 白 败 摆 伯 拜 柏 呗 掰 捭 佰 稗
 baiaixing 白矮星
-baibai 白白 拜拜
+baibai 白白 拜拜 摆摆
 baibaijingjing 白白净净
 baiban 百般
 baibao 百宝
@@ -978,6 +978,7 @@ banjunrubanhu 伴君如伴虎
 banka 办卡 板卡
 bankai 搬开 半开
 bankan 办刊
+bankezhong 半刻钟
 bankong 半空
 bankongzhong 半空中
 bankuai 板块 版块
@@ -1013,7 +1014,7 @@ banpei 般配
 banpiao 半票
 banping 半瓶 扳平
 banqi 办起
-banqian 搬迁
+banqian 搬迁 板起
 banqishitouzazijijiao 搬起石头砸自己脚
 banqiu 半球
 banquan 版权
@@ -1594,8 +1595,10 @@ beisaier 贝塞尔
 beisanhuan 北三环
 beisha 被杀
 beishang 悲伤 背上
+beishangguang 北上广
 beishangguangshen 北上广深
 beishashen 北沙参
+beishen 背身
 beishou 备受 倍受
 beishoulingru 备受凌辱
 beishu 倍数
@@ -1647,6 +1650,7 @@ beizhan 备战 北站
 beizhanlingtu 被占领土
 beizhe 背着
 beizhebao 背着包
+beizhi 卑职 被指 北至
 beizhong 杯中
 beizhou 北周
 beizhu 备注
@@ -2325,7 +2329,7 @@ bingguishensu 兵贵神速
 binggun 冰棍
 bingguorubi 兵过如篦
 binghai 病害
-binghao 病号
+binghao 病号 病好
 binghe 冰河
 binghou 病后
 binghuan 病患
@@ -4124,6 +4128,7 @@ changxian 长线
 changxiang 畅想 长项
 changxiao 畅销
 changxiaoshu 畅销书
+changxin 长信
 changxingwuzu 畅行无阻
 changxiu 长袖
 changxiushanwu 长袖善舞
@@ -5696,7 +5701,7 @@ chuqiao 出窍 出鞘
 chuqibuyi 出其不意
 chuqin 出勤 畜禽
 chuqing 出清 初晴
-chuqiu 初秋
+chuqiu 初秋 出糗
 chuqiyouzhe 出其右者
 chuqizhisheng 出奇制胜
 chuqu 出去 除去
@@ -6024,6 +6029,7 @@ congxiao 从小
 congxiaochuzhuoshou 从小处着手
 congxiaodaoda 从小到大
 congxiawangshang 从下往上
+congxidaodong 从西到东
 congxin 从新
 congxinsuoyu 从心所欲
 congxixiangdong 从西向东
@@ -6063,6 +6069,7 @@ coushu 凑数
 couzu 凑足
 cu 粗 促 簇 醋 卒 猝 蹴 蹙 徂 殂 蔟 酢 㤘
 cuan 攒 窜 篡 蹿 撺 镩 汆 爨
+cuanchu 窜出
 cuandangduoquan 篡党夺权
 cuandong 攒动
 cuanduo 撺掇 篡夺
@@ -6273,6 +6280,7 @@ cuozi 错字
 cuozongfuza 错综复杂
 cuqi 粗气
 cuqian 粗浅
+curen 粗人
 cushi 促使
 cusi 猝死
 cusu 粗俗
@@ -6614,7 +6622,7 @@ daitu 歹徒
 daiwei 代为
 daiweisi 戴维斯
 daiweiying 戴维营
-daixiao 戴孝
+daixiao 代销 戴孝
 daixie 代谢 代写 带些
 daixin 带薪 歹心
 daixing 代行
@@ -7166,6 +7174,7 @@ daolan 导览
 daole 到了
 daolebabeizimei 倒了八辈子霉
 daolemei 到了没 倒了霉
+daolexuemei 倒了血霉
 daoli 道理 倒立
 daoliu 倒流
 daolu 道路
@@ -7248,6 +7257,7 @@ daoyou 导游 道友
 daoyu 岛屿
 daozai 倒在
 daozang 道藏
+daozao 倒灶
 daozei 盗贼
 daozha 道闸 倒闸 刀闸
 daozhan 到站
@@ -7306,6 +7316,7 @@ daquanzaiwo 大权在握
 daqunjia 打群架
 darang 大嚷
 darao 打扰
+dare 大热
 daren 大人 打人
 darenbujixiaorenguo 大人不记小人过
 darenwu 大人物
@@ -7554,6 +7565,7 @@ deming 得名
 den 扥 扽
 dene 的呢
 deng 等 灯 登 邓 凳 瞪 蹬 噔 磴 戥 镫 簦 嶝 僜 澄
+dengan 等俺 登岸
 dengbian 等边
 dengbizishanglian 蹬鼻子上脸
 dengbuji 等不及
@@ -7622,6 +7634,7 @@ dengxianshizhi 等闲视之
 dengxianzhibei 等闲之辈
 dengxiao 等效
 dengxiaoping 邓小平
+dengxin 灯芯
 dengyan 瞪眼
 dengyihui 等一会
 dengyingniurou 灯影牛肉
@@ -7839,6 +7852,7 @@ dianxiaoer 店小二
 dianxie 电谢
 dianxin 电信 点心
 dianxing 典型
+dianxuan 点选
 dianxue 点穴
 dianxun 电讯
 dianya 电压 典雅
@@ -8166,6 +8180,7 @@ dingge 定格
 dinggou 订购 定购
 dingguagua 顶呱呱
 dingguoanbang 定国安邦
+dinghai 定海 丁亥
 dinghaishenzhen 定海神针
 dinghu 订户
 dinghua 订花
@@ -8520,7 +8535,7 @@ dongguanshi 东莞市
 dongguoxiansheng 东郭先生
 donghai 东海 冻害
 donghan 东汉
-donghang 懂行
+donghang 懂行 东航
 donghe 恫吓
 donghua 动画 东华
 donghuaban 动画版
@@ -9069,7 +9084,7 @@ dumen 独门
 dumenduyuan 独门独院
 dumiao 独苗 读秒
 dumo 镀膜
-dumu 杜牧
+dumu 杜牧 独木
 dumubuchenglin 独木不成林
 dumunanzhi 独木难支
 dumuqiao 独木桥
@@ -9376,6 +9391,7 @@ ehuang 鹅黄 娥皇
 ehuangse 鹅黄色
 ehupushi 饿虎扑食
 ei 诶 欸
+eji 恶疾
 ejiao 阿胶 额角
 ejun 俄军
 ekelahema 俄克拉何马
@@ -9407,6 +9423,7 @@ engesi 恩格斯
 engong 恩公
 enhui 恩惠
 enjiangchoubao 恩将仇报
+enian 恶念
 enqing 恩情
 enren 恩人
 enshi 恩师
@@ -12885,7 +12902,7 @@ guanmu 灌木
 guannei 关内
 guanni 管你
 guannian 观念
-guanqi 关起
+guanqi 关起 观棋 观其
 guanqia 关卡
 guanqiang 官腔
 guanqie 关切
@@ -13537,6 +13554,7 @@ guzhangnanming 孤掌难鸣
 guzhe 骨折
 guzheng 古筝
 guzhi 固执 估值
+guzhidui 故纸堆
 guzhijijian 固执己见
 guzhishusong 骨质疏松
 guzhu 雇主
@@ -13911,7 +13929,7 @@ hanying 汉英
 hanyingjuhua 含英咀华
 hanyinongsun 含饴弄孙
 hanyong 悍勇
-hanyou 含有
+hanyou 含有 含油
 hanyu 汉语 韩愈
 hanyuan 含冤
 hanyuanjiaoqu 喊冤叫屈
@@ -16507,7 +16525,7 @@ jiangke 讲课
 jiangkou 江口
 jianglai 将来
 jianglangcaijin 江郎才尽
-jiangle 讲了
+jiangle 讲了 僵了
 jiangletayijun 将了他一军
 jiangli 奖励 讲理
 jiangliao 酱料
@@ -17022,6 +17040,7 @@ jiaokubudie 叫苦不迭
 jiaokuliantian 叫苦连天
 jiaolai 叫来 狡赖
 jiaole 交了 叫了 教了
+jiaoli 脚力 角力
 jiaolian 教练
 jiaoliang 较量
 jiaolianyuan 教练员
@@ -17186,6 +17205,7 @@ jiaozhi 交织 脚趾
 jiaozhiceng 角质层
 jiaozhigong 教职工
 jiaozhitou 脚趾头
+jiaozhiyu 较之于
 jiaozhiyuan 教职员
 jiaozhiyuangong 教职员工
 jiaozhong 较重
@@ -19055,7 +19075,7 @@ jiuzu 九族
 jiuzufanbao 酒足饭饱
 jiuzui 酒醉
 jiuzuo 就做 就座
-jiwan 几万
+jiwan 几万 几晚 急弯 记完
 jiwang 寄往 既往
 jiwangbujiu 既往不咎
 jiwangkailai 继往开来
@@ -19206,6 +19226,7 @@ juanshui 捐税
 juansi 绢丝
 juansiwei 居安思危
 juantuchonglai 卷土重来
+juanwu 捐物
 juanxian 捐献
 juanxincai 卷心菜
 juanxiu 娟秀
@@ -19638,6 +19659,7 @@ juxi 据悉 巨细
 juxian 局限
 juxianbubiqin 举贤不避亲
 juxiang 巨响
+juxianghua 具象化
 juxianxing 局限性
 juxianyu 局限于
 juxie 剧协 巨蟹
@@ -20321,7 +20343,7 @@ kedian 客店
 kediao 刻掉
 kedong 克东
 kedou 蝌蚪
-kedu 刻度
+kedu 刻度 可读
 kedui 可对 客队
 keduxing 可读性
 keer 科尔
@@ -20459,6 +20481,7 @@ keng 坑 吭 铿 劥 坈 奟 妔 忐 挳 揁 摼 殸 牼 硁 硍 硎 硜 硻 胫 脛 誙 踁 鉺 銵 鍞 
 kengan 肯干
 kengchi 吭哧
 kengdao 坑道
+kengdie 坑爹
 kenghai 坑害
 kengkengwawa 坑坑洼洼
 kengkou 坑口
@@ -21047,7 +21070,7 @@ kuangrichijiu 旷日持久
 kuangsha 矿砂
 kuangshan 矿山
 kuangshang 矿上
-kuangshi 矿石
+kuangshi 矿石 旷世
 kuangsi 框死
 kuangsuan 匡算
 kuangtiao 狂跳
@@ -21734,6 +21757,7 @@ laochao 老巢
 laocheng 老成 老城
 laochengchizhong 老成持重
 laochengmouguo 老成谋国
+laochou 老抽
 laochu 捞出
 laocu 老粗
 laoda 老大
@@ -22805,6 +22829,7 @@ lidazhao 李大钊
 lidazhuanfei 力大砖飞
 lide 里的
 lidekai 离得开
+lidezhu 立得住
 lidi 立地 离地
 lidianchi 锂电池
 lidichengfo 立地成佛
@@ -22955,6 +22980,7 @@ likui 理亏 李逵
 lila 里拉
 lilai 历来
 lile 离了
+lileli 理了理
 lili 莉莉 丽丽
 lilian 历练
 liliang 力量
@@ -23136,6 +23162,7 @@ lingmai 零卖
 lingmei 灵媒
 lingmin 灵敏
 lingmindu 灵敏度
+lingming 领命
 lingmougaojiu 另谋高就
 lingmu 陵墓 铃木
 lingna 另纳
@@ -23732,6 +23759,7 @@ longdeng 龙灯
 longdong 隆冬
 longduan 垄断
 longduanziben 垄断资本
+longen 隆恩
 longfeifengwu 龙飞凤舞
 longfeng 龙凤
 longfengchengxiang 龙凤呈祥
@@ -24041,7 +24069,7 @@ lukuang 路况
 luli 陆离
 lulin 绿林
 lulitongxin 戮力同心
-lulu 陆路 碌碌
+lulu 陆路 碌碌 露露
 luluwuwei 碌碌无为
 luluxuxu 陆陆续续
 lulve 掳掠
@@ -26394,6 +26422,7 @@ mojia 墨家
 mojiancazhong 摩肩擦踵
 mojiang 末将 莫将 墨江
 mojianjiezhong 摩肩接踵
+mojiao 魔教
 mojie 魔界
 mojiezuo 摩羯座
 mojin 摸金 摸进
@@ -26885,7 +26914,7 @@ nanchangqiyi 南昌起义
 nanchangshi 南昌市
 nanchao 南朝
 nanchaoxian 南朝鲜
-nancheng 南城
+nancheng 南城 难成
 nanchi 难吃
 nanchong 南充
 nanchu 难处
@@ -29790,6 +29819,7 @@ pumian 铺面 扑面
 pumianerlai 扑面而来
 pumie 扑灭
 puning 普宁
+pupai 铺排
 puping 铺平
 pupingdaolu 铺平道路
 puputongtong 普普通通
@@ -30284,6 +30314,7 @@ qianxietian 前些天
 qianxin 潜心 欠薪 铅芯 铅锌
 qianxinan 黔西南
 qianxing 前行
+qianxinian 千禧年
 qianxinwanku 千辛万苦
 qianxiong 前胸
 qianxu 谦虚
@@ -30331,6 +30362,7 @@ qianzhengfu 前政府
 qianzhenwanque 千真万确
 qianzhenzi 前阵子
 qianzhi 牵制 潜质 前置 迁至 钳制 前肢 迁址
+qianzhihe 千纸鹤
 qianzhou 前轴
 qianzhu 签注 牵住
 qianzhuan 前转 前传
@@ -31315,6 +31347,7 @@ qionggui 穷鬼
 qiongguo 穷国
 qionghai 琼海
 qionghua 琼花
+qiongji 穷极
 qiongjiafulu 穷家富路
 qiongjiang 琼浆
 qiongjiangyuye 琼浆玉液
@@ -32008,7 +32041,7 @@ quezheng 确证
 quezhi 确知
 quezhibugong 却之不恭
 quezi 瘸子
-qufei 取费
+qufei 去飞 取费
 qufen 区分
 qufeng 祛风 曲风
 qufu 屈服 曲阜
@@ -34412,7 +34445,7 @@ shanwei 膻味 汕尾 禅位
 shanwo 山窝
 shanxi 山西 陕西
 shanxia 山下
-shanxian 闪现
+shanxian 闪现 陕县
 shanxiang 山乡
 shanxiao 讪笑
 shanxin 善心
@@ -34858,6 +34891,7 @@ shengchen 生辰
 shengcheng 生成 省城 声称
 shengchi 生吃
 shengchijianyong 省吃俭用
+shengchou 生抽
 shengchu 生出 牲畜 胜出
 shengchuan 盛传
 shengchuang 生疮
@@ -35349,7 +35383,7 @@ shenzaifuzhongbuzhifu 身在福中不知福
 shenzang 肾脏
 shenzao 深造
 shenze 深泽
-shenzha 申扎
+shenzha 深扎
 shenzhaidayuan 深宅大院
 shenzhan 伸展
 shenzhang 伸张
@@ -36276,6 +36310,7 @@ shouer 首尔
 shoufa 手法 首发 收发 受罚 守法
 shoufan 首犯
 shoufang 售房 收方
+shoufangzhe 受访者 售房者
 shoufashi 首发式
 shoufei 收费
 shoufeizhan 收费站
@@ -37236,6 +37271,7 @@ shuode 说的
 shuodeguoqu 说得过去
 shuoding 说定
 shuodong 说动
+shuoduanbuduan 说短不短
 shuoduanyeduan 说短也短
 shuofa 说法
 shuofabuyi 说法不一
@@ -38787,6 +38823,7 @@ tanlu 探路 袒露
 tanlun 谈论
 tanmi 探秘
 tanming 探明
+tanmo 贪墨
 tanmu 檀木
 tannangquwu 探囊取物
 tannian 贪念
@@ -39352,7 +39389,7 @@ tianpingbuqi 填平补齐
 tianqi 天气
 tianqian 天堑 天谴
 tianqiao 天桥
-tianqing 天晴
+tianqing 天晴 天青
 tianqingqilang 天清气朗
 tianqiong 天穹
 tianqiqingkuang 天气情况
@@ -40592,6 +40629,7 @@ tuanzhibu 团支部
 tuanzuzhi 团组织
 tuban 图板
 tubanfa 土办法
+tubang 土邦 屠榜
 tubaozi 土包子
 tubengwajie 土崩瓦解
 tubian 突变
@@ -42668,7 +42706,7 @@ wudaishiguo 五代十国
 wudalang 武大郎
 wudalianchi 五大连池
 wudang 武当 务当
-wudangpai 无党派
+wudangpai 无党派 武当派
 wudangpairenshi 无党派人士
 wudao 舞蹈 误导
 wudaokou 五道口
@@ -42911,7 +42949,7 @@ wuniang 舞娘
 wunianji 五年级
 wunianjihua 五年计划
 wunianqian 五年前
-wuning 毋宁
+wuning 毋宁 武宁
 wuningshuo 勿宁说
 wunong 务农 舞弄
 wunv 舞女
@@ -43662,7 +43700,7 @@ xiangtuqixi 乡土气息
 xianguan 县官
 xianguanburuxianguan 县官不如现管
 xianguang 闲逛
-xiangui 显贵
+xiangui 显贵 嫌贵
 xianguo 鲜果 仙果
 xiangwai 向外
 xiangwang 向往 相望 想望
@@ -44522,7 +44560,7 @@ xici 细磁
 xicongtianjiang 喜从天降
 xidan 西单
 xidao 铣刀
-xide 细的 喜得 习得
+xide 细的 喜得 习得 西德
 xideng 熄灯
 xidi 洗涤 洗地
 xidian 西点
@@ -45604,6 +45642,7 @@ xiongyong 汹涌
 xiongyongpengpai 汹涌澎湃
 xiongyouchengzhu 胸有成竹
 xiongyouqiuhe 胸有丘壑
+xiongzhai 凶宅
 xiongzhang 兄长 熊掌
 xiongzhao 胸罩
 xiongzhen 胸针
@@ -45790,7 +45829,7 @@ xiuwei 修为
 xiuweixiangtou 臭味相投
 xiuwen 修文
 xiuxi 休息 修习
-xiuxian 休闲
+xiuxian 休闲 修仙
 xiuxiang 休想
 xiuxianxie 休闲鞋
 xiuxidide 修昔底德
@@ -46996,6 +47035,7 @@ yanluowang 阎罗王
 yanma 掩码
 yanmai 掩埋 燕麦
 yanmaojinxing 眼冒金星
+yanmenguan 雁门关
 yanmi 严密
 yanmian 颜面
 yanmie 湮灭
@@ -47211,6 +47251,7 @@ yaogei 要给
 yaogong 邀功 窑工
 yaoguai 妖怪
 yaoguan 药罐
+yaoguang 耀光 摇光
 yaogun 摇滚
 yaohai 要害
 yaohan 摇憾
@@ -47981,6 +48022,7 @@ yijianshu 意见书
 yijianshuangdiao 一箭双雕
 yijianxiang 意见箱
 yijianyiban 以见一斑
+yijianyufan 以简驭繁
 yijianzhichou 一箭之仇
 yijianzhidi 一箭之地
 yijianzhongqing 一见钟情
@@ -48258,6 +48300,7 @@ ying 应 英 影 营 迎 硬 映 赢 盈 颖 鹰 婴 蝇 樱 莹 荧 膺 萤 萦 莺 罂 瀛 楹 缨 颍 
 yingan 阴干
 yingan 应按
 yinganzhao 应按照
+yingao 音高
 yingba 应把
 yingban 应办
 yingbang 英镑
@@ -49324,6 +49367,7 @@ yonggan 勇敢
 yonggong 用功 用工
 yongguang 用光
 yongguo 用过
+yonghao 用好
 yonghe 永和
 yongheng 永恒
 yonghou 用后
@@ -53244,7 +53288,7 @@ zhijuan 纸卷
 zhijue 直觉 知觉
 zhijun 治军
 zhikan 只看
-zhikao 指靠 炙烤
+zhikao 只靠 只考 指靠 炙烤
 zhike 只可 止咳
 zhikeyihui 只可意会
 zhikong 指控
@@ -53307,7 +53351,7 @@ zhiminzhuyi 殖民主义
 zhiminzhuyizhe 殖民主义者
 zhimou 智谋
 zhimu 之母
-zhina 滞纳 支那
+zhina 滞纳 支那 只拿 指哪
 zhinadana 指哪打哪
 zhinajin 滞纳金
 zhinan 指南
@@ -54071,6 +54115,7 @@ zhouzao 周遭
 zhouzeng 骤增
 zhouzhang 州长
 zhouzhe 周折 皱着
+zhouzheng 周正
 zhouzhi 周至 周知
 zhouzhou 周周
 zhouzhuan 周转
@@ -55204,6 +55249,7 @@ ziwoyishi 自我意识
 ziwu 子午
 ziwuxian 子午线
 zixi 仔细 自习 资溪
+zixia 紫霞
 zixiaershang 自下而上
 zixiang 子项
 zixiangcansha 自相残杀
@@ -55572,6 +55618,7 @@ zoushang 走上
 zoushen 走神
 zoushi 走势 走失
 zoushou 走兽
+zoushu 奏疏
 zousi 走私
 zousian 走私案
 zousifan 走私犯

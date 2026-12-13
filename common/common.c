@@ -2473,10 +2473,12 @@ char *y_im_str_escape(const char *s,int commit,int64_t t)
 		}
 		else if(!strncmp(ps,"WEEK",4) || !strncmp(ps,"week",4))
 		{
-			static const char *week_name[]=
-				{"日","一","二","三","四","五","六",""};
-			const char *tmp=(char*)week_name[tm->tm_wday];
-			str_replace(ps-1,5,tmp);
+			static const uint16_t week_name[]={
+				 0xc8d5,0xd2bb,0xb6fe,0xc8fd,0xcbc4,0xcee5,0xc1f9
+			};
+			char temp[8];
+			l_char_to_gb0(week_name[tm->tm_wday],temp);
+			str_replace(ps-1,5,temp);
 		}
 		else if(!strncmp(ps,"RIQI",4))
 		{
