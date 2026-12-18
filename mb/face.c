@@ -118,6 +118,8 @@ static uint8_t py_assist_save;
 static uint8_t py_assist_series;
 static uint8_t py_space=' ';
 static uint8_t py_reorder_cand;
+static uint8_t py_anchor=0;
+static int py_toggle_simple;
 
 static int hz_trad;
 static int hz_filter;
@@ -314,6 +316,7 @@ void y_mb_init_pinyin(struct y_mb *mb)
 	py_assist_series=(uint8_t)TableGetConfigInt(NULL,"assist_series",0);
 	py_space=(uint8_t)y_mb_is_key(mb,' ')?'_':' ';
 	py_reorder_cand=(uint8_t)TableGetConfigInt(NULL,"py_reorder_cand",0);
+	py_anchor=(uint8_t)TableGetConfigInt(NULL,"anchor",0);
 	
 	name=EIM.GetConfig(0,"sp");
 	if(name && name[0])
@@ -353,6 +356,19 @@ void y_mb_init_pinyin(struct y_mb *mb)
 	if(mb->split=='\'' && mb->ctx.sp==1)
 	{
 		mb->sp_custom=L_HASH_TABLE_STRING(struct y_mb_sp_custom_item,code,31);
+	}
+
+	name=EIM.GetConfig("key","py_toggle_simple");
+	if(name)
+	{
+		py_toggle_simple=get_key(name,-1);
+	}
+	else
+	{
+		if(SP || (mb->split!='\'' && !y_mb_is_key(mb,'\'')))
+			py_toggle_simple='\'';
+		else
+			py_toggle_simple=KEYM_CTRL|'\'';
 	}
 }
 
@@ -2775,7 +2791,8 @@ static int PinyinPredict(CSET_GROUP_PREDICT *g,const char *code,int len,int filt
 
 static int PinyinMoveCaretTo(int key)
 {
-	int i,p;
+	if(!mb)
+		return -1;
 	if(EIM.CodeLen<1)
 		return 0;
 	if(key>='A' && key<='Z')
@@ -2787,39 +2804,60 @@ static int PinyinMoveCaretTo(int key)
 			return 0;
 		py_item_t input[PY_MAX_TOKEN];
 		int count=py2_parse_string(EIM.CodeInput,input,NULL,NULL);
-		const char *space=strchr(EIM.CodeInput,py_space);
 		int p=EIM.CaretPos;
-		for(i=0;i<count;i++)
+		for(int i=0;i<count;i++)
 		{
 			p=py2_caret_next_item(input,count,p);
 			if(p<0)
 				return 0;
-			if(space!=NULL && EIM.CodeInput+p>=space)
-				p++;
 			if(EIM.CodeInput[p]==key)
 			{
+				if(py_anchor)
+				{
+					int n=py2_caret_next_item(input,count,p);
+					if(n<=0 || n>=EIM.CodeLen)
+						n=EIM.CodeLen;
+					int split=n-p;
+					int anchor=MIN(py_anchor,split);
+					p+=anchor;
+					if(p>EIM.CodeLen)
+						p=EIM.CodeLen;
+				}
 				EIM.CaretPos=p;
 				return 0;
 			}
-			if(space!=NULL && EIM.CodeInput+p>=space)
-				p--;
 		}
 		return 0;
 	}
-	for(i=0,p=EIM.CaretPos+1;i<EIM.CodeLen;i++)
+	int split=SP?2:mb->split;
+	int p=EIM.CaretPos+(py_anchor?0:1);
+	int index=0;
+	for(int i=0;i<p;i++)
 	{
-		if(p>CodeMatch && EIM.CaretPos>CodeMatch && !(p&0x01))
-			p++;
-		else if(p<=CodeMatch && (p&0x01))
-			p++;
-		if(p>=EIM.CodeLen)
-			p=0;
-		if(EIM.CodeInput[p]==key)
+		if(EIM.CodeInput[i]!=py_space)
+			index++;
+	}
+	for(int i=0;i<EIM.CodeLen;i++)
+	{
+		if(index%split==0 && EIM.CodeInput[p]==key)
 		{
+			if(py_anchor)
+			{
+				int anchor=MIN(py_anchor,split);
+				p+=anchor;
+				if(p>EIM.CodeLen)
+					p=EIM.CodeLen;
+			}
 			EIM.CaretPos=p;
 			break;
 		}
-		p++;
+		if(EIM.CodeInput[i]!=py_space)
+			index++;
+		if(++p>=EIM.CodeLen)
+		{
+			p=0;
+			index=0;
+		}
 	}
 	return 0;
 }
@@ -4330,13 +4368,7 @@ static int PinyinDoInput(int key)
 		active_mb=Y_MB_ACTIVE(mb);
 	}
 	else if(active_mb==mb &&
-			(SP || (mb->split!='\'' && !y_mb_is_key(mb,key))) &&
-			key=='\'' && CodeGetLen==0 && EIM.CodeLen>=2 && l_predict_simple && EIM.CaretPos==EIM.CodeLen)
-	{
-		l_predict_simple_mode=!(l_predict_simple_mode>0);
-	}
-	else if(active_mb==mb &&
-			!SP && key==(KEYM_CTRL|'\'')  && CodeGetLen==0 && EIM.CodeLen>=2 && l_predict_simple && EIM.CaretPos==EIM.CodeLen)
+			key==py_toggle_simple && CodeGetLen==0 && EIM.CodeLen>=2 && l_predict_simple && EIM.CaretPos==EIM.CodeLen)
 	{
 		l_predict_simple_mode=!(l_predict_simple_mode>0);
 	}

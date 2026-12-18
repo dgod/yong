@@ -668,7 +668,16 @@ COPY:
 	int back=y_im_history_write(s,true);
 	if(back>0)
 	{
-		goto out;
+		int len=l_gb_strlen(s,-1);
+		if(len>back)
+		{
+			uint8_t *p=l_gb_offset(s,back);
+			*p=0;
+		}
+		else
+		{
+			goto out;
+		}
 	}
 	if(xim.send_string)
 	{
@@ -1347,7 +1356,11 @@ int y_im_str_to_key(const char *s,int *repeat)
 				break;
 			p++;
 			if(i>0 && tmp[i]=='_')
+			{
+				if(i==1)
+					return -2;
 				break;
+			}
 		}
 		tmp[i]=0;
 		if(i==0)

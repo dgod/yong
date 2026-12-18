@@ -479,7 +479,7 @@ static void send_string_no_recursive(const char *s)
 
 static void redirect_run_delay_cb(REDIR_CONFIG *p)
 {
-	if(p->back_repeat)
+	if(p->back_repeat>0)
 	{
 		y_xim_forward_key(YK_BACKSPACE,p->back_repeat);
 		y_ui_timer_add(50,(void*)send_string_no_recursive,(void*)p->replace_str);
@@ -553,7 +553,7 @@ static int redirect_run(int last)
 			flush_history();
 			int repeat=i-last;
 			redirect_run_delay(repeat,item->to);
-			return 1;
+			return i;
 		}
 		p=l_gb_next_char(p);
 	}
