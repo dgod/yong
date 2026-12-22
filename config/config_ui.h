@@ -163,4 +163,8 @@ extern double CU_SCALE;
 
 void status(const char *fmt,...);
 
+int WizardPrev(CUCtrl p,int arc,char **arg);
+int WizardNext(CUCtrl p,int arc,char **arg);
+int WizardMain(void);
+
 #endif/*_CONFIG_UI_H_*/

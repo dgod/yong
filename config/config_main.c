@@ -484,6 +484,10 @@ int main(int arc,char *arg[])
 			i++;
 			return DictMain(arc-i,arg+i);
 		}
+		else if(!strcmp(arg[i],"--wizard"))
+		{
+			return WizardMain();
+		}
 #ifdef _WIN32
 		else if(!strcmp(arg[i],"--autostart-add") && i<arc-1)
 		{

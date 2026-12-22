@@ -101,6 +101,8 @@ const struct{
 	{"PuncSelect",PuncSelect},
 	{"PuncDelete",PuncDelete},
 	{"PuncSave",PuncSave},
+	{"WizardPrev",WizardPrev},
+	{"WizardNext",WizardNext},
 };
 
 int cu_ctrl_type_from_name(const char *name)
@@ -633,6 +635,33 @@ static int LoadIMList(CUCtrl p,int arc,char **arg)
 	CUCtrl root;
 	int i;
 	int def;
+	if(p->type==CU_LIST)
+	{
+		char **list=l_alloc0(64*sizeof(char*));
+		char **rlist=l_alloc0(64*sizeof(char*));
+		int count=0;
+		for(i=0;i<32;i++)
+		{
+			char temp[32];
+			const char *group;
+			const char *name;
+			sprintf(temp,"%d",i);
+			group=l_key_file_get_data(config,"IM",temp);
+			if(!group) break;
+			name=l_key_file_get_data(config,group,"name");
+			if(!name) name=group;
+			list[count]=cu_translate(name);
+			rlist[count]=l_strdup(temp);
+			count++;
+		}
+		l_strfreev(p->data);
+		l_strfreev(p->view);
+		p->view=list;
+		p->data=rlist;
+		cu_ctrl_init_self(p);
+		cu_config_init_default(p);
+		return 0;
+	}
 	if(p->type!=CU_ITEM)
 		return -1;
 	def=l_key_file_get_int(config,"IM","default");

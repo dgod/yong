@@ -1,4 +1,4 @@
-const SRCS=['config_ui.c','config_main.c','translate.c',
+const SRCS=['config_ui.c','config_main.c','translate.c','wizard.c',
 	'sync.c','aes.c','update.c','tools.c','dict.c','punc.c'];
 const SRCS_WIN=['config_win.c','session_win.c'];
 const SRCS_LIN=['config_gtk.c','session_curl.c'];
@@ -78,6 +78,9 @@ if(target=="clean"){
 	});
 	bin2c("dict.xml","custom_dict.c",{
 		static:true,zero:true,readonly:true,name:"config_dict",transform:xml_transform
+	});
+	bin2c("wizard.xml","wizard_xml.c",{
+		static:true,zero:true,readonly:true,name:"config_wizard",transform:xml_transform
 	});
 } else if(target=="l32"){
 	build(undefined,undefined,["l32-gtk3","l32-gtk4"]);
